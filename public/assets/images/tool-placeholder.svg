@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Foto alat belum tersedia">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F2942"/>
+      <stop offset="1" stop-color="#20739E"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="#E6F0F7" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2">
+    <path d="M0 120h800M0 240h800M0 360h800M0 480h800"/>
+    <path d="M160 0v600M320 0v600M480 0v600M640 0v600"/>
+  </g>
+
+  <circle cx="400" cy="285" r="168" fill="#FFFFFF" fill-opacity="0.06"/>
+  <circle cx="400" cy="285" r="132" fill="#FFFFFF" fill-opacity="0.05"/>
+
+  <!-- Kotak peralatan -->
+  <g transform="translate(400 292)">
+    <rect x="-150" y="-60" width="300" height="170" rx="16" fill="url(#box)"/>
+    <path d="M-150 -24h300" stroke="#0F2942" stroke-opacity="0.12" stroke-width="6"/>
+    <path d="M-58 -60v-26a18 18 0 0 1 18-18h80a18 18 0 0 1 18 18v26" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+    <rect x="-22" y="-78" width="44" height="26" rx="7" fill="#20739E"/>
+    <rect x="-116" y="8" width="94" height="72" rx="10" fill="#20739E" fill-opacity="0.14"/>
+    <rect x="22" y="8" width="94" height="72" rx="10" fill="#20739E" fill-opacity="0.14"/>
+    <path d="M-69 44h-18M-69 32v24" stroke="#20739E" stroke-width="9" stroke-linecap="round"/>
+    <path d="M69 32v24M57 44h24" stroke="#20739E" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <!-- Kunci pas sederhana -->
+  <g transform="translate(596 178)" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="10" stroke-linecap="round">
+    <path d="M0 76L48 28"/>
+    <circle cx="58" cy="18" r="17"/>
+    <path d="M48 8l20 20"/>
+  </g>
+
+  <text x="400" y="502" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" fill-opacity="0.82" letter-spacing="2">FOTO ALAT</text>
+  <text x="400" y="536" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.55">Belum ada foto</text>
+</svg>

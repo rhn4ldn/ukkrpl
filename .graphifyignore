@@ -1,0 +1,12 @@
+# Assets template (bukan kode aplikasi)
+/public/assets/css/
+/public/assets/fonts/
+/public/assets/images/
+/public/assets/libs/
+/public/assets/vendor/
+
+# Runtime / generated
+/storage/
+/bootstrap/cache/
+/public/storage/
+/public/build/

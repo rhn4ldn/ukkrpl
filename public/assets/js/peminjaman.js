@@ -1,0 +1,118 @@
+/**
+ * JavaScript kecil untuk aplikasi Peminjaman Alat.
+ * 1. Tombol modal dengan atribut data-fill / data-action mengisi form di dalam modal.
+ * 2. Tabel .datatable memakai DataTables (pencarian + pagination).
+ * 3. Tombol tampil/sembunyi password di halaman login.
+ */
+document.addEventListener('DOMContentLoaded', function () {
+    if (window.feather) {
+        feather.replace();
+    }
+
+    // --- Tabel dengan pencarian & pagination ---
+    if (window.jQuery && jQuery.fn.DataTable) {
+        jQuery('table.datatable').each(function () {
+            jQuery(this).DataTable({
+                pageLength: 10,
+                order: [],
+                columnDefs: [{ orderable: false, targets: 'no-sort' }],
+                language: {
+                    emptyTable: 'Belum ada data.',
+                    zeroRecords: 'Data tidak ditemukan.',
+                    search: 'Cari:',
+                    lengthMenu: 'Tampilkan _MENU_ data',
+                    info: 'Menampilkan _START_ sampai _END_ dari _TOTAL_ data',
+                    infoEmpty: 'Menampilkan 0 sampai 0 dari 0 data',
+                    infoFiltered: '(difilter dari _MAX_ total data)',
+                    paginate: { first: 'Pertama', last: 'Terakhir', next: 'Berikutnya', previous: 'Sebelumnya' },
+                },
+            });
+        });
+    }
+
+    // --- Tombol password di halaman login ---
+    var toggle = document.getElementById('togglePassword');
+    if (toggle) {
+        toggle.addEventListener('click', function () {
+            var input = document.getElementById('password');
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            toggle.querySelector('i').className = show ? 'mdi mdi-eye-off-outline' : 'mdi mdi-eye-outline';
+        });
+    }
+});
+
+/**
+ * Tombol pemicu modal:
+ *   data-bs-toggle="modal" data-bs-target="#idModal"
+ *   data-action="url form"       (opsional) mengisi action form modal
+ *   data-method="POST|PUT"       (opsional) PUT mengaktifkan input _method
+ *   data-title="Judul modal"     (opsional)
+ *   data-fill='{"name":"..."}'   (opsional) mengisi input name="..." dan [data-fill-text="..."]
+ */
+document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-bs-toggle="modal"]');
+    if (!button) return;
+
+    var modal = document.querySelector(button.getAttribute('data-bs-target'));
+    var form = modal && modal.querySelector('form');
+    if (!form) return;
+
+    if (button.dataset.action) form.action = button.dataset.action;
+
+    var method = form.querySelector('[name="_method"][data-toggle-method]');
+    if (method) method.disabled = (button.dataset.method || 'POST') === 'POST';
+
+    if (button.dataset.title) {
+        var title = modal.querySelector('.modal-title');
+        if (title) title.textContent = button.dataset.title;
+    }
+
+    if (button.hasAttribute('data-reset')) form.reset();
+
+    var values = button.dataset.fill ? JSON.parse(button.dataset.fill) : {};
+    Object.keys(values).forEach(function (key) {
+        var value = values[key] === null ? '' : values[key];
+        var field = form.querySelector('[name="' + key + '"]');
+        if (field) field.value = value;
+        modal.querySelectorAll('[data-fill-text="' + key + '"]').forEach(function (el) {
+            el.textContent = value;
+        });
+    });
+});
+
+/**
+ * Pratinjau foto alat sebelum disimpan (modal #photoModal).
+ * Tombol pemicu memakai data-photo-url untuk foto saat ini.
+ */
+document.addEventListener('DOMContentLoaded', function () {
+    var modal = document.getElementById('photoModal');
+    if (!modal) return;
+
+    var preview = modal.querySelector('[data-photo-preview]');
+    var input = modal.querySelector('[data-photo-input]');
+    if (!preview || !input) return;
+
+    var objectUrl = null;
+    var defaultSrc = preview.dataset.defaultSrc || preview.src;
+
+    modal.addEventListener('show.bs.modal', function (event) {
+        if (objectUrl) {
+            URL.revokeObjectURL(objectUrl);
+            objectUrl = null;
+        }
+
+        var trigger = event.relatedTarget;
+        preview.src = trigger && trigger.dataset.photoUrl ? trigger.dataset.photoUrl : defaultSrc;
+        input.value = '';
+    });
+
+    input.addEventListener('change', function () {
+        var file = input.files && input.files[0];
+        if (!file) return;
+
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(file);
+        preview.src = objectUrl;
+    });
+});
