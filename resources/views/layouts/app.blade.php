@@ -30,17 +30,17 @@
 
     <div id="app-layout">
 
+        {{-- Tombol buka/tutup sidebar (menempel di blok sidebar, tetap terlihat saat sidebar tertutup) --}}
+        <button class="button-toggle-menu sidebar-toggle" type="button" aria-label="Buka atau tutup menu">
+            <i data-feather="menu"></i>
+        </button>
+
         {{-- TOPBAR --}}
         <div class="topbar-custom">
             <div class="container-fluid">
                 <div class="d-flex justify-content-between">
 
                     <ul class="list-unstyled topnav-menu mb-0 d-flex align-items-center">
-                        <li>
-                            <button class="button-toggle-menu nav-link">
-                                <i data-feather="menu" class="noti-icon"></i>
-                            </button>
-                        </li>
                         <li class="d-none d-lg-block">
                             <h5 class="mb-0">
                                 Selamat Datang, {{ $authUser->name }}

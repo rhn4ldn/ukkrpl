@@ -8,6 +8,16 @@
 }
 
 /* SIDEBAR */
+:root {
+    --alton-sidebar-bg: #FFFFFF;
+    --alton-sidebar-border: #E9EDF3;
+    --alton-sidebar-text: #3F4A5A;
+    --alton-sidebar-icon: #7B8794;
+    --alton-sidebar-hover: #F2F5F9;
+    --alton-sidebar-active-bg: #E3F2FD;
+    --alton-sidebar-active-text: #1565C0;
+}
+
 #side-menu li a {
     text-decoration: none !important;
 }
@@ -18,76 +28,195 @@
 
 .app-sidebar-menu,
 #sidebar-menu {
-    background-color: var(--alton-navy) !important;
+    background-color: var(--alton-sidebar-bg) !important;
+}
+
+.app-sidebar-menu {
+    border-right: 1px solid var(--alton-sidebar-border);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+/* garis pemisah area logo sidebar (sejajar border topbar) */
+.app-sidebar-menu::before {
+    content: "";
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--alton-sidebar-border);
+}
+
+/* isi sidebar lebar tetap supaya teks tidak terlipat saat sidebar menutup */
+.app-sidebar-menu>div[data-simplebar] {
+    width: 260px;
+}
+
+/* tombol toggle menempel di blok sidebar */
+.sidebar-toggle {
+    position: fixed;
+    top: 15px;
+    left: 16px;
+    z-index: 1001;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background-color: transparent;
+    color: #55606E;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.sidebar-toggle:hover {
+    background-color: var(--alton-sidebar-hover);
+    color: var(--alton-sidebar-active-text);
+}
+
+.sidebar-toggle:focus-visible {
+    outline: 2px solid var(--alton-sidebar-active-text);
+    outline-offset: 2px;
+}
+
+.sidebar-toggle svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+}
+
+/* topbar & konten ikut meluncur halus saat sidebar dibuka/ditutup */
+.topbar-custom {
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.topbar-custom .container-fluid {
+    transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* isi topbar setinggi 70px dan rata tengah vertikal */
+.topbar-custom .container-fluid,
+.topbar-custom .container-fluid>.d-flex,
+.topbar-custom .topnav-menu {
+    height: 70px;
+    max-height: 70px;
+}
+
+.topbar-custom .topnav-menu {
+    align-items: center;
+}
+
+/* saat sidebar tertutup, tombol toggle ada di kiri jadi judul digeser */
+body[data-sidebar=hidden] .topbar-custom .container-fluid {
+    padding-left: 62px !important;
+}
+
+.content-page {
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+#sidebar-menu {
+    padding: 0 10px;
 }
 
 #sidebar-menu .menu-title {
-    color: var(--alton-muted) !important;
+    color: #9AA3B2 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    padding: 12px 10px 6px !important;
 }
 
-
 #sidebar-menu>ul>li>a {
-    color: var(--alton-cyan) !important;
+    color: var(--alton-sidebar-text) !important;
     background-color: transparent !important;
+    border-radius: 12px !important;
+    padding: 9px 10px !important;
+    margin: 1px 0 !important;
+    font-size: 0.938rem !important;
+    font-weight: 500 !important;
+    transition: background-color 0.18s ease, color 0.18s ease !important;
 }
 
 #sidebar-menu>ul>li>a i,
 #sidebar-menu>ul>li>a .menu-arrow {
-    color: var(--alton-cyan) !important;
+    color: var(--alton-sidebar-icon) !important;
+}
+
+#sidebar-menu>ul>li>a svg {
+    fill: none !important;
+    stroke: currentColor;
 }
 
 #sidebar-menu>ul>li>a:hover {
-    color: var(--alton-white) !important;
-    background-color: transparent !important;
+    color: #1F2937 !important;
+    background-color: var(--alton-sidebar-hover) !important;
 }
 
 #sidebar-menu>ul>li>a:hover i,
 #sidebar-menu>ul>li>a:hover .menu-arrow {
-    color: var(--alton-white) !important;
+    color: #4B5563 !important;
 }
 
 #sidebar-menu>ul>li.menuitem-active>a {
-    color: var(--alton-white) !important;
-    background-color: transparent !important;
+    color: var(--alton-sidebar-active-text) !important;
+    background-color: var(--alton-sidebar-active-bg) !important;
+    font-weight: 600 !important;
 }
 
 #sidebar-menu>ul>li.menuitem-active>a i,
 #sidebar-menu>ul>li.menuitem-active>a .menu-arrow {
-    color: var(--alton-white) !important;
+    color: var(--alton-sidebar-active-text) !important;
 }
 
 
 #sidebar-menu>ul>li:has(.nav-second-level a.active)>a {
-    color: var(--alton-white) !important;
-    background-color: transparent !important;
+    color: var(--alton-sidebar-active-text) !important;
+    background-color: var(--alton-sidebar-active-bg) !important;
+    font-weight: 600 !important;
 }
 
 #sidebar-menu>ul>li:has(.nav-second-level a.active)>a i,
 #sidebar-menu>ul>li:has(.nav-second-level a.active)>a .menu-arrow {
-    color: var(--alton-white) !important;
+    color: var(--alton-sidebar-active-text) !important;
 }
 
 
+#sidebar-menu .nav-second-level {
+    padding: 0 !important;
+    margin: 1px 0 4px !important;
+}
+
 #sidebar-menu .nav-second-level li a {
-    color: var(--alton-cyan) !important;
+    color: #6B7280 !important;
     background-color: transparent !important;
-    border-radius: 0.475rem;
-    transition: all 0.2s ease;
+    border-radius: 10px !important;
+    padding: 8px 10px 8px 46px !important;
+    margin: 1px 0 !important;
+    font-size: 0.875rem !important;
+    transition: all 0.18s ease;
 }
 
 #sidebar-menu .nav-second-level li a:hover {
-    color: var(--alton-white) !important;
-    background-color: transparent !important;
+    color: #1F2937 !important;
+    background-color: var(--alton-sidebar-hover) !important;
 }
 
 #sidebar-menu .nav-second-level li a.active {
-    color: var(--alton-white) !important;
-    background-color: var(--alton-cyan) !important;
-    border-radius: 0.475rem;
+    color: var(--alton-sidebar-active-text) !important;
+    background-color: var(--alton-sidebar-active-bg) !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
 }
 
 #sidebar-menu .menu-arrow {
-    color: var(--alton-cyan) !important;
+    color: #98A2B3 !important;
 }
 
 /* NAVBAR */
