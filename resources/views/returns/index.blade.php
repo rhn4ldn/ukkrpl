@@ -15,7 +15,7 @@
                 @if ($isAdmin)
                     <div class="page-title-right">
                         <a href="{{ route('returns.create') }}" class="btn btn-primary">
-                            <i class="mdi mdi-plus"></i> Tambah Pengembalian
+                            <span class="material-icons-outlined" aria-hidden="true">add</span> Tambah Pengembalian
                         </a>
                     </div>
                 @endif
@@ -81,12 +81,12 @@
 
                                                 @if ($isAdmin)
                                                     <a href="{{ route('returns.edit', $return) }}" class="btn btn-sm btn-warning">
-                                                        <i class="mdi mdi-pencil"></i>
+                                                        <span class="material-icons-outlined" aria-hidden="true">edit</span>
                                                     </a>
                                                     <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
                                                         data-bs-target="#deleteModal" data-action="{{ route('returns.destroy', $return) }}"
                                                         data-fill="{{ json_encode(['name' => 'pengembalian ' . $loan->tool->name . ' oleh ' . $loan->user->name]) }}">
-                                                        <i class="mdi mdi-trash-can-outline"></i>
+                                                        <span class="material-icons-outlined" aria-hidden="true">delete_outline</span>
                                                     </button>
                                                 @endif
                                             </td>

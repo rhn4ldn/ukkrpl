@@ -19,8 +19,8 @@
                             {{-- Logo --}}
                             <div class="text-center mb-4">
                                 <a href="{{ url('/') }}">
-                                    <img src="{{ asset('assets/images/Logo_peminjaman_alat.png') }}" alt="Peminjaman Alat"
-                                        height="155" style="width: auto;">
+                                    <img src="{{ asset('assets/images/logo.jpg') }}" alt="Peminjaman Alat"
+                                        height="110" style="width: auto;">
                                 </a>
                             </div>
 
@@ -77,7 +77,7 @@
 
                                         <button type="button" id="togglePassword" class="password-toggle"
                                             aria-label="Tampilkan password">
-                                            <i class="mdi mdi-eye-outline"></i>
+                                            <span class="material-icons-outlined" aria-hidden="true">visibility</span>
                                         </button>
                                     </div>
                                     @error('password')

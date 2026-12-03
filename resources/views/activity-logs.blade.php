@@ -8,7 +8,7 @@
             <div class="page-title-box">
                 <div class="page-title-right">
                     <a href="{{ route('dashboard') }}" class="btn btn-light">
-                        <i class="mdi mdi-arrow-left"></i> Kembali
+                        <span class="material-icons-outlined" aria-hidden="true">arrow_back</span> Kembali
                     </a>
                 </div>
                 <h4 class="page-title">Log Aktivitas</h4>
@@ -26,7 +26,7 @@
                         <form method="GET" action="{{ route('activity-logs') }}" class="d-flex gap-2">
                             <input type="text" name="q" value="{{ request('q') }}" class="form-control"
                                 placeholder="Cari pengguna / modul / detail">
-                            <button type="submit" class="btn btn-primary"><i class="mdi mdi-magnify"></i></button>
+                            <button type="submit" class="btn btn-primary"><span class="material-icons-outlined" aria-hidden="true">search</span></button>
                         </form>
                     </div>
 

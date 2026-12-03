@@ -10,7 +10,7 @@
                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#userModal"
                         data-reset data-title="Tambah Pengguna" data-method="POST"
                         data-action="{{ route('users.store') }}" data-password-required="1">
-                        <i class="mdi mdi-plus"></i> Tambah Pengguna
+                        <span class="material-icons-outlined" aria-hidden="true">add</span> Tambah Pengguna
                     </button>
                 </div>
                 <h4 class="page-title">Pengguna</h4>
@@ -51,14 +51,14 @@
                                                 data-bs-target="#userModal" data-title="Ubah Pengguna" data-method="PUT"
                                                 data-action="{{ route('users.update', $user) }}"
                                                 data-fill="{{ json_encode(['name' => $user->name, 'email' => $user->email, 'phone' => $user->phone, 'role' => $user->role, 'password' => '']) }}">
-                                                <i class="mdi mdi-pencil"></i>
+                                                <span class="material-icons-outlined" aria-hidden="true">edit</span>
                                             </button>
                                             @if ($user->id !== auth()->id())
                                                 <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
                                                     data-bs-target="#deleteModal"
                                                     data-action="{{ route('users.destroy', $user) }}"
                                                     data-fill="{{ json_encode(['name' => $user->name]) }}">
-                                                    <i class="mdi mdi-trash-can-outline"></i>
+                                                    <span class="material-icons-outlined" aria-hidden="true">delete_outline</span>
                                                 </button>
                                             @endif
                                         </td>

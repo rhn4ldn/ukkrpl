@@ -8,7 +8,7 @@
 
         <div class="py-2 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0" style="color: #18324d;">Profile</h4>
+                <h4 class="fs-18 fw-semibold m-0" style="color: #3D0000;">Profile</h4>
             </div>
         </div>
 
@@ -33,7 +33,7 @@
                                 @else
                                     <div
                                         class="rounded-circle img-thumbnail bg-primary-subtle d-flex align-items-center justify-content-center profile-avatar">
-                                        <i class="mdi mdi-account-outline fs-40 text-primary"></i>
+                                        <span class="material-icons-outlined fs-40 text-primary" aria-hidden="true">person_outline</span>
                                     </div>
                                 @endif
 
@@ -41,7 +41,7 @@
                                     class="position-absolute top-0 start-0 rounded-circle border border-white bg-primary d-flex align-items-center justify-content-center p-0 profile-camera-button"
                                     aria-label="Ubah foto profil" title="Ubah foto profil" data-bs-toggle="modal"
                                     data-bs-target="#modalFotoProfile">
-                                    <i class="mdi mdi-camera text-white fs-16"></i>
+                                    <span class="material-icons-outlined text-white fs-16" aria-hidden="true">photo_camera</span>
                                 </button>
 
                             </div>
@@ -57,7 +57,7 @@
                                 </p>
 
                                 <span class="fs-15 text-muted">
-                                    <i class="mdi mdi-email-outline me-2 align-middle"></i>
+                                    <span class="material-icons-outlined me-2 align-middle" aria-hidden="true">mail_outline</span>
                                     {{ $user->email }}
                                 </span>
 
@@ -65,7 +65,7 @@
                                     <div class="mt-2">
                                         <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
                                             data-bs-target="#modalHapusFotoProfile">
-                                            <i class="mdi mdi-trash-can-outline me-1"></i>
+                                            <span class="material-icons-outlined me-1" aria-hidden="true">delete_outline</span>
                                             Hapus Foto
                                         </button>
                                     </div>

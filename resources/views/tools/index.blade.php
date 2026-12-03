@@ -23,7 +23,7 @@
                         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#toolModal"
                             data-reset data-title="Tambah Alat" data-method="POST"
                             data-action="{{ route('tools.store') }}">
-                            <i class="mdi mdi-plus"></i> Tambah Alat
+                            <span class="material-icons-outlined" aria-hidden="true">add</span> Tambah Alat
                         </button>
                     </div>
                 @endif
@@ -55,7 +55,7 @@
 
             <div class="col-12 col-sm-6 col-md-3 col-lg-2 d-grid">
                 <button type="submit" class="btn btn-primary">
-                    <i class="mdi mdi-magnify"></i> Cari
+                    <span class="material-icons-outlined" aria-hidden="true">search</span> Cari
                 </button>
             </div>
 
@@ -80,7 +80,7 @@
                     <div class="card-body d-flex flex-column">
                         <h5 class="alton-tool-card-title">{{ $tool->name }}</h5>
                         <div class="alton-tool-card-code">
-                            <i class="mdi mdi-barcode"></i> {{ $tool->code }}
+                            <span class="material-icons-outlined" aria-hidden="true">qr_code</span> {{ $tool->code }}
                         </div>
 
                         <div class="d-flex flex-wrap gap-1 mb-2">
@@ -92,7 +92,7 @@
                         </div>
 
                         <div class="alton-tool-card-stock mb-3">
-                            <i class="mdi mdi-archive-check-outline"></i>
+                            <span class="material-icons-outlined" aria-hidden="true">inventory_2</span>
                             Tersedia {{ $tool->available_stock }} dari {{ $tool->total_stock }}
                         </div>
 
@@ -102,11 +102,11 @@
                                     <button type="button" class="btn btn-primary alton-tool-action" data-bs-toggle="modal"
                                         data-bs-target="#loanRequestModal"
                                         data-fill="{{ json_encode(['tool_id' => $tool->id]) }}">
-                                        <i class="mdi mdi-clipboard-arrow-up-outline"></i> Ajukan Pinjam
+                                        <span class="material-icons-outlined" aria-hidden="true">assignment_return</span> Ajukan Pinjam
                                     </button>
                                 @else
                                     <button type="button" class="btn btn-primary alton-tool-action" disabled>
-                                        <i class="mdi mdi-clipboard-arrow-up-outline"></i> Ajukan Pinjam
+                                        <span class="material-icons-outlined" aria-hidden="true">assignment_return</span> Ajukan Pinjam
                                     </button>
                                 @endif
                             @else
@@ -114,7 +114,7 @@
                                     data-bs-target="#photoModal" data-action="{{ route('tools.photo.update', $tool) }}"
                                     data-title="Ubah Foto: {{ $tool->name }}"
                                     data-photo-url="{{ $tool->photo_url }}">
-                                    <i class="mdi mdi-camera-outline"></i> Ubah Foto
+                                    <span class="material-icons-outlined" aria-hidden="true">photo_camera</span> Ubah Foto
                                 </button>
 
                                 @if ($tool->photo)
@@ -122,7 +122,7 @@
                                         data-bs-toggle="modal" data-bs-target="#deleteModal"
                                         data-action="{{ route('tools.photo.delete', $tool) }}"
                                         data-fill="{{ json_encode(['name' => 'foto alat ' . $tool->name]) }}">
-                                        <i class="mdi mdi-image-off-outline"></i> Hapus Foto
+                                        <span class="material-icons-outlined" aria-hidden="true">image_not_supported</span> Hapus Foto
                                     </button>
                                 @endif
 
@@ -139,13 +139,13 @@
                                                 'total_stock' => $tool->total_stock,
                                                 'condition' => $tool->condition,
                                             ]) }}">
-                                            <i class="mdi mdi-pencil"></i> Ubah Data
+                                            <span class="material-icons-outlined" aria-hidden="true">edit</span> Ubah Data
                                         </button>
                                         <button type="button" class="btn btn-danger alton-tool-action flex-fill"
                                             data-bs-toggle="modal" data-bs-target="#deleteModal"
                                             data-action="{{ route('tools.destroy', $tool) }}"
                                             data-fill="{{ json_encode(['name' => $tool->name]) }}">
-                                            <i class="mdi mdi-trash-can-outline"></i> Hapus
+                                            <span class="material-icons-outlined" aria-hidden="true">delete_outline</span> Hapus
                                         </button>
                                     </div>
                                 @endif
@@ -158,7 +158,7 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-body text-center py-5 text-muted">
-                        <i class="mdi mdi-package-variant-closed fs-1 d-block mb-2"></i>
+                        <span class="material-icons-outlined fs-1 d-block mb-2" aria-hidden="true">inventory_2</span>
                         <p class="mb-0">Alat tidak ditemukan.</p>
                     </div>
                 </div>

@@ -10,7 +10,7 @@
                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#categoryModal"
                         data-reset data-title="Tambah Kategori" data-method="POST"
                         data-action="{{ route('categories.store') }}">
-                        <i class="mdi mdi-plus"></i> Tambah Kategori
+                        <span class="material-icons-outlined" aria-hidden="true">add</span> Tambah Kategori
                     </button>
                 </div>
                 <h4 class="page-title">Kategori Alat</h4>
@@ -45,13 +45,13 @@
                                                 data-bs-target="#categoryModal" data-title="Ubah Kategori" data-method="PUT"
                                                 data-action="{{ route('categories.update', $category) }}"
                                                 data-fill="{{ json_encode(['name' => $category->name]) }}">
-                                                <i class="mdi mdi-pencil"></i>
+                                                <span class="material-icons-outlined" aria-hidden="true">edit</span>
                                             </button>
                                             <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
                                                 data-bs-target="#deleteModal"
                                                 data-action="{{ route('categories.destroy', $category) }}"
                                                 data-fill="{{ json_encode(['name' => $category->name]) }}">
-                                                <i class="mdi mdi-trash-can-outline"></i>
+                                                <span class="material-icons-outlined" aria-hidden="true">delete_outline</span>
                                             </button>
                                         </td>
                                     </tr>

@@ -22,7 +22,7 @@
             <div class="page-title-box">
                 <div class="page-title-right">
                     <button type="button" class="btn btn-primary" onclick="window.print()">
-                        <i class="mdi mdi-printer"></i> Cetak Laporan
+                        <span class="material-icons-outlined" aria-hidden="true">print</span> Cetak Laporan
                     </button>
                 </div>
                 <h4 class="page-title">Laporan</h4>

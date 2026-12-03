@@ -16,11 +16,11 @@
                 <div class="page-title-right">
                     @if ($isPeminjam)
                         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loanRequestModal">
-                            <i class="mdi mdi-plus"></i> Ajukan Peminjaman
+                            <span class="material-icons-outlined" aria-hidden="true">add</span> Ajukan Peminjaman
                         </button>
                     @elseif ($isAdmin)
                         <a href="{{ route('loans.create') }}" class="btn btn-primary">
-                            <i class="mdi mdi-plus"></i> Tambah Peminjaman
+                            <span class="material-icons-outlined" aria-hidden="true">add</span> Tambah Peminjaman
                         </a>
                     @endif
                 </div>
@@ -89,46 +89,51 @@
                                             @endif
                                         </td>
                                         <td class="text-center">
-                                            {{-- Admin & petugas: memproses pengajuan --}}
-                                            @if ($canProcess && $loan->status === 'pending')
-                                                <form action="{{ route('loans.approve', $loan) }}" method="POST" class="d-inline">
-                                                    @csrf
-                                                    <button type="submit" class="btn btn-sm btn-success">Setujui</button>
-                                                </form>
-                                                <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
-                                                    data-bs-target="#rejectModal" data-action="{{ route('loans.reject', $loan) }}"
-                                                    data-reset data-fill="{{ json_encode(['name' => $loan->tool->name . ' - ' . $loan->user->name]) }}">
-                                                    Tolak
-                                                </button>
-                                            @endif
+                                            <div class="alton-actions">
+                                                {{-- Admin & petugas: memproses pengajuan --}}
+                                                @if ($canProcess && $loan->status === 'pending')
+                                                    <form action="{{ route('loans.approve', $loan) }}" method="POST" class="d-inline-flex m-0">
+                                                        @csrf
+                                                        <button type="submit" class="alton-action alton-action--primary">Setujui</button>
+                                                    </form>
+                                                    <button type="button" class="alton-action alton-action--danger" data-bs-toggle="modal"
+                                                        data-bs-target="#rejectModal" data-action="{{ route('loans.reject', $loan) }}"
+                                                        data-reset data-fill="{{ json_encode(['name' => $loan->tool->name . ' - ' . $loan->user->name]) }}">
+                                                        Tolak
+                                                    </button>
+                                                @endif
 
-                                            @if ($canProcess && $loan->status === 'approved')
-                                                <form action="{{ route('loans.handover', $loan) }}" method="POST" class="d-inline">
-                                                    @csrf
-                                                    <button type="submit" class="btn btn-sm btn-primary">Serahkan Alat</button>
-                                                </form>
-                                            @endif
+                                                @if ($canProcess && $loan->status === 'approved')
+                                                    <form action="{{ route('loans.handover', $loan) }}" method="POST" class="d-inline-flex m-0">
+                                                        @csrf
+                                                        <button type="submit" class="alton-action alton-action--dark">Serahkan Alat</button>
+                                                    </form>
+                                                @endif
 
-                                            {{-- Peminjam: mengajukan pengembalian --}}
-                                            @if ($isPeminjam && $loan->status === 'borrowed' && ! $return)
-                                                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
-                                                    data-bs-target="#returnRequestModal" data-reset
-                                                    data-fill="{{ json_encode(['loan_id' => $loan->id, 'name' => $loan->tool->name]) }}">
-                                                    Kembalikan
-                                                </button>
-                                            @endif
+                                                {{-- Peminjam: mengajukan pengembalian --}}
+                                                @if ($isPeminjam && $loan->status === 'borrowed' && ! $return)
+                                                    <button type="button" class="alton-action alton-action--primary" data-bs-toggle="modal"
+                                                        data-bs-target="#returnRequestModal" data-reset
+                                                        data-fill="{{ json_encode(['loan_id' => $loan->id, 'name' => $loan->tool->name]) }}">
+                                                        Kembalikan
+                                                    </button>
+                                                @endif
 
-                                            {{-- Admin: ubah & hapus --}}
-                                            @if ($isAdmin)
-                                                <a href="{{ route('loans.edit', $loan) }}" class="btn btn-sm btn-warning">
-                                                    <i class="mdi mdi-pencil"></i>
-                                                </a>
-                                                <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
-                                                    data-bs-target="#deleteModal" data-action="{{ route('loans.destroy', $loan) }}"
-                                                    data-fill="{{ json_encode(['name' => 'peminjaman ' . $loan->tool->name . ' oleh ' . $loan->user->name]) }}">
-                                                    <i class="mdi mdi-trash-can-outline"></i>
-                                                </button>
-                                            @endif
+                                                {{-- Admin: ubah & hapus --}}
+                                                @if ($isAdmin)
+                                                    <a href="{{ route('loans.edit', $loan) }}" class="alton-action alton-action--icon"
+                                                        aria-label="Ubah peminjaman" title="Ubah">
+                                                        <span class="material-icons-outlined" aria-hidden="true">edit</span>
+                                                    </a>
+                                                    <button type="button" class="alton-action alton-action--icon alton-action--danger"
+                                                        data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                                        data-action="{{ route('loans.destroy', $loan) }}"
+                                                        aria-label="Hapus peminjaman" title="Hapus"
+                                                        data-fill="{{ json_encode(['name' => 'peminjaman ' . $loan->tool->name . ' oleh ' . $loan->user->name]) }}">
+                                                        <span class="material-icons-outlined" aria-hidden="true">delete_outline</span>
+                                                    </button>
+                                                @endif
+                                            </div>
                                         </td>
                                     </tr>
                                 @endforeach

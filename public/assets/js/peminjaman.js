@@ -5,6 +5,36 @@
  * 3. Tombol tampil/sembunyi password di halaman login.
  */
 document.addEventListener('DOMContentLoaded', function () {
+    // --- Switch tema gelap / cerah ---
+    var themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        var themeIcon = themeToggle.querySelector('.material-icons-outlined');
+        var root = document.documentElement;
+
+        var applyTheme = function (theme, persist) {
+            root.setAttribute('data-theme', theme);
+            root.setAttribute('data-bs-theme', theme);
+
+            if (persist) {
+                localStorage.setItem('alton-theme', theme);
+            }
+
+            if (themeIcon) {
+                themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+            }
+
+            var label = theme === 'dark' ? 'Ganti ke tema cerah' : 'Ganti ke tema gelap';
+            themeToggle.setAttribute('aria-label', label);
+            themeToggle.setAttribute('title', label);
+        };
+
+        applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+
+        themeToggle.addEventListener('click', function () {
+            applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+        });
+    }
+
     if (window.feather) {
         feather.replace();
     }
@@ -37,7 +67,10 @@ document.addEventListener('DOMContentLoaded', function () {
             var input = document.getElementById('password');
             var show = input.type === 'password';
             input.type = show ? 'text' : 'password';
-            toggle.querySelector('i').className = show ? 'mdi mdi-eye-off-outline' : 'mdi mdi-eye-outline';
+            var toggleIcon = toggle.querySelector('.material-icons-outlined');
+            if (toggleIcon) {
+                toggleIcon.textContent = show ? 'visibility_off' : 'visibility';
+            }
         });
     }
 });

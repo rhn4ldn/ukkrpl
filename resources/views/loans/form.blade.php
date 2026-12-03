@@ -13,7 +13,7 @@
             <div class="page-title-box">
                 <div class="page-title-right">
                     <a href="{{ route('loans.index') }}" class="btn btn-light">
-                        <i class="mdi mdi-arrow-left"></i> Kembali
+                        <span class="material-icons-outlined" aria-hidden="true">arrow_back</span> Kembali
                     </a>
                 </div>
                 <h4 class="page-title">{{ $loan ? 'Ubah Peminjaman' : 'Tambah Peminjaman' }}</h4>

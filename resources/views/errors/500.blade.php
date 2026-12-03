@@ -12,9 +12,22 @@
     <link href="{{ asset('assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style">
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css">
     <link href="{{ asset('assets/css/alton-theme.css') }}" rel="stylesheet" type="text/css">
+
+    <script>
+        (function () {
+            var theme = localStorage.getItem('alton-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
+    </script>
 </head>
 
 <body class="bg-primary-subtle bg-opacity-10">
+
+    <button type="button" class="theme-toggle theme-toggle-floating" id="themeToggle" aria-label="Ganti tema"
+        title="Ganti tema">
+        <span class="material-icons-outlined" aria-hidden="true">light_mode</span>
+    </button>
 
     <div class="maintenance-pages">
         <div class="container-fluid p-0">
@@ -30,8 +43,8 @@
                                         <!-- Logo -->
                                         <div class="mb-4">
                                             <a href="{{ route('dashboard') }}" class="auth-logo">
-                                                <img src="{{ asset('assets/images/Logo_peminjaman_alat.png') }}"
-                                                    alt="Peminjaman Alat" class="mx-auto" height="155"
+                                                <img src="{{ asset('assets/images/logo.jpg') }}"
+                                                    alt="Peminjaman Alat" class="mx-auto" height="110"
                                                     style="width: auto;">
                                             </a>
                                         </div>
@@ -74,8 +87,8 @@
     <script src="{{ asset('assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/libs/simplebar/simplebar.min.js') }}"></script>
     <script src="{{ asset('assets/libs/node-waves/waves.min.js') }}"></script>
-    <script src="{{ asset('assets/libs/feather-icons/feather.min.js') }}"></script>
     <script src="{{ asset('assets/js/app.js') }}"></script>
+    <script src="{{ asset('assets/js/peminjaman.js') }}"></script>
 
 </body>
 

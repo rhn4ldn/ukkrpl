@@ -6,8 +6,8 @@
             <div class="widget-first">
                 <div class="d-flex align-items-center mb-2">
                     <div class="p-2 border border-{{ $color }} border-opacity-10 bg-{{ $color }}-subtle rounded-pill me-2">
-                        <div class="bg-{{ $color }} rounded-circle widget-size text-center">
-                            <i class="mdi {{ $icon }} text-white fs-20"></i>
+                        <div class="bg-{{ $color }} rounded-circle widget-size text-center d-flex align-items-center justify-content-center">
+                            <span class="material-icons-outlined text-white" aria-hidden="true">{{ $icon }}</span>
                         </div>
                     </div>
                     <p class="mb-0 text-dark fs-15">{{ $label }}</p>

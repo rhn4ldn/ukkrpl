@@ -5,7 +5,7 @@
 @section('content')
     <div class="py-2 d-flex align-items-sm-center flex-sm-row flex-column">
         <div class="flex-grow-1">
-            <h4 class="fs-18 fw-semibold m-0" style="color: #18324d;">Dashboard</h4>
+            <h4 class="fs-18 fw-semibold m-0" style="color: #3D0000;">Dashboard</h4>
         </div>
     </div>
 
@@ -16,7 +16,7 @@
                 <div class="card overflow-hidden mb-3">
                     <div class="card-header bg-danger-subtle">
                         <h5 class="card-title text-black mb-0">
-                            <i class="mdi mdi-clock-alert-outline me-1"></i>
+                            <span class="material-icons-outlined me-1" aria-hidden="true">alarm</span>
                             Peminjaman Melewati Batas Waktu ({{ $overdueLoans->count() }})
                         </h5>
                     </div>
@@ -57,15 +57,15 @@
 
     {{-- STATISTIK --}}
     <div class="row mt-2">
-        <x-stat-card icon="mdi-toolbox-outline" color="primary" label="Total Alat" :value="$stats['totalTools']" />
-        <x-stat-card icon="mdi-check-circle-outline" color="success" label="Alat Tersedia" :value="$stats['availableTools']" />
-        <x-stat-card icon="mdi-hand-extended-outline" color="info"
+        <x-stat-card icon="construction" color="primary" label="Total Alat" :value="$stats['totalTools']" />
+        <x-stat-card icon="check_circle_outline" color="success" label="Alat Tersedia" :value="$stats['availableTools']" />
+        <x-stat-card icon="pan_tool" color="info"
             :label="$isPeminjam ? 'Alat Sedang Saya Pinjam' : 'Alat Sedang Dipinjam'" :value="$stats['borrowedTools']" />
-        <x-stat-card icon="mdi-clock-outline" color="warning"
+        <x-stat-card icon="schedule" color="warning"
             :label="$isPeminjam ? 'Pengajuan Saya Menunggu' : 'Menunggu Persetujuan'" :value="$stats['pendingLoans']" />
-        <x-stat-card icon="mdi-clipboard-text-outline" color="primary"
+        <x-stat-card icon="assignment" color="primary"
             :label="$isPeminjam ? 'Total Peminjaman Saya' : 'Total Peminjaman'" :value="$stats['totalLoans']" />
-        <x-stat-card icon="mdi-keyboard-return" color="success"
+        <x-stat-card icon="keyboard_return" color="success"
             :label="$isPeminjam ? 'Pengembalian Saya' : 'Pengembalian'" :value="$stats['returnedLoans']" />
     </div>
 
