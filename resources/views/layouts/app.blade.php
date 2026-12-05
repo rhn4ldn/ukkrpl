@@ -35,6 +35,11 @@
     $isAdmin = $role === 'admin';
 @endphp
 
+@inject('notificationService', 'App\Services\NotificationService')
+@php
+    $notifications = $notificationService->forUser($authUser);
+@endphp
+
 <body data-menu-color="light" data-sidebar="default">
 
     <div id="app-layout">
@@ -64,6 +69,41 @@
                     </ul>
 
                     <ul class="list-unstyled topnav-menu mb-0 d-flex align-items-center">
+                        <li class="dropdown topbar-dropdown me-2">
+                            <a class="nav-link notification-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                                aria-expanded="false" aria-label="Notifikasi ({{ count($notifications) }})">
+                                <span class="material-icons-outlined" aria-hidden="true">notifications</span>
+                                @if ($notifications !== [])
+                                    <span class="notification-badge">
+                                        {{ count($notifications) > 99 ? '99+' : count($notifications) }}
+                                    </span>
+                                @endif
+                            </a>
+
+                            <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                                <h6 class="dropdown-header d-flex align-items-center justify-content-between">
+                                    <span>Notifikasi</span>
+                                    <span class="badge bg-primary-subtle text-primary">{{ count($notifications) }}</span>
+                                </h6>
+
+                                @forelse ($notifications as $notification)
+                                    <a href="{{ $notification['url'] }}" class="dropdown-item notification-item">
+                                        <span class="material-icons-outlined notification-item-icon"
+                                            aria-hidden="true">{{ $notification['icon'] }}</span>
+                                        <span class="notification-item-body">
+                                            <strong class="d-block">{{ $notification['title'] }}</strong>
+                                            <small class="text-muted d-block">{{ $notification['message'] }}</small>
+                                        </span>
+                                    </a>
+                                @empty
+                                    <div class="dropdown-item-text text-muted py-3 text-center">
+                                        <span class="material-icons-outlined d-block mb-1"
+                                            aria-hidden="true">notifications_off</span>
+                                        Tidak ada notifikasi.
+                                    </div>
+                                @endforelse
+                            </div>
+                        </li>
                         <li class="theme-switch-item d-flex align-items-center me-2">
                             <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti tema"
                                 title="Ganti tema">
@@ -251,6 +291,35 @@
     {{-- Modal hapus dipakai bersama oleh semua halaman --}}
     @include('partials.delete-modal')
 
+    {{-- Toast pengingat singkat, hanya muncul sekali pada login pertama tiap hari --}}
+    @if (session('daily_notifications'))
+        @php $dailyNotifications = session('daily_notifications'); @endphp
+        <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1095;">
+            <div class="toast daily-notification-toast" id="dailyNotificationToast" role="alert"
+                aria-live="assertive" aria-atomic="true">
+                <div class="toast-header">
+                    <span class="material-icons-outlined me-2" aria-hidden="true">notifications</span>
+                    <strong class="me-auto">Pengingat Hari Ini</strong>
+                    <small>{{ count($dailyNotifications) }} notifikasi</small>
+                    <button type="button" class="btn-close ms-2" data-bs-dismiss="toast"
+                        aria-label="Tutup"></button>
+                </div>
+                <div class="toast-body">
+                    <ul class="mb-0 ps-3">
+                        @foreach (array_slice($dailyNotifications, 0, 3) as $notification)
+                            <li>{{ $notification['message'] }}</li>
+                        @endforeach
+                    </ul>
+                    @if (count($dailyNotifications) > 3)
+                        <small class="text-muted d-block mt-2">
+                            +{{ count($dailyNotifications) - 3 }} notifikasi lainnya, buka ikon lonceng.
+                        </small>
+                    @endif
+                </div>
+            </div>
+        </div>
+    @endif
+
     <script src="{{ asset('assets/libs/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/libs/simplebar/simplebar.min.js') }}"></script>
@@ -259,6 +328,17 @@
     <script src="{{ asset('assets/libs/datatables.net-bs5/js/dataTables.bootstrap5.min.js') }}"></script>
     <script src="{{ asset('assets/js/app.js') }}"></script>
     <script src="{{ asset('assets/js/peminjaman.js') }}"></script>
+
+    @if (session('daily_notifications'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var toastElement = document.getElementById('dailyNotificationToast');
+                if (toastElement && window.bootstrap) {
+                    new bootstrap.Toast(toastElement, { autohide: true, delay: 9000 }).show();
+                }
+            });
+        </script>
+    @endif
 
     @stack('scripts')
 

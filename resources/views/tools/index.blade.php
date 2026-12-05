@@ -37,8 +37,11 @@
         <div class="row g-2 align-items-end">
             <div class="col-12 col-md-6 col-lg-4">
                 <label for="tool-search" class="form-label">Cari Alat</label>
-                <input type="search" class="form-control" id="tool-search" name="q" value="{{ $q }}"
-                    placeholder="Nama atau kode alat">
+                <div class="mui-search-field">
+                    <span class="material-icons-outlined mui-search-icon" aria-hidden="true">search</span>
+                    <input type="search" class="form-control mui-text-field" id="tool-search" name="q"
+                        value="{{ $q }}" placeholder="Nama atau kode alat">
+                </div>
             </div>
 
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
@@ -167,8 +170,8 @@
     </div>
 
     @if ($tools->hasPages())
-        <div class="alton-tool-pagination mt-4">
-            {{ $tools->links('pagination::bootstrap-5') }}
+        <div class="alton-tool-pagination mui-pagination-wrap mt-4">
+            {{ $tools->links('pagination::mui') }}
         </div>
     @endif
 

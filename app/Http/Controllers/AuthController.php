@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -27,6 +28,19 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
         ActivityLog::record('LOGIN', 'Autentikasi', 'Login ke aplikasi');
+
+        // Notifikasi singkat hanya pada login pertama tiap hari (Asia/Jakarta).
+        $user = $request->user();
+        $notificationService = app(NotificationService::class);
+
+        if ($notificationService->shouldShowDaily($user)) {
+            $notifications = $notificationService->forUser($user);
+            $notificationService->markDailyShown($user);
+
+            if ($notifications !== []) {
+                $request->session()->flash('daily_notifications', $notifications);
+            }
+        }
 
         return redirect()->intended(route('dashboard'));
     }

@@ -23,16 +23,20 @@
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                         <h4 class="header-title mb-0">Semua Log Aktivitas</h4>
 
-                        <form method="GET" action="{{ route('activity-logs') }}" class="d-flex gap-2">
-                            <input type="text" name="q" value="{{ request('q') }}" class="form-control"
-                                placeholder="Cari pengguna / modul / detail">
-                            <button type="submit" class="btn btn-primary"><span class="material-icons-outlined" aria-hidden="true">search</span></button>
+                        <form method="GET" action="{{ route('activity-logs') }}" class="mui-search-form">
+                            <div class="mui-search-field">
+                                <span class="material-icons-outlined mui-search-icon" aria-hidden="true">search</span>
+                                <input type="search" name="q" value="{{ request('q') }}"
+                                    class="form-control mui-text-field"
+                                    placeholder="Cari log aktivitas"> 
+                            </div>
+                            <button type="submit" class="btn btn-primary">Cari</button>
                         </form>
                     </div>
 
                     @include('partials.log-table', ['logs' => $logs])
 
-                    <div class="mt-3">{{ $logs->links() }}</div>
+                    <div class="mui-pagination-wrap mt-3">{{ $logs->links('pagination::mui') }}</div>
                 </div>
             </div>
         </div>
