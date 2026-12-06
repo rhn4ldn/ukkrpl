@@ -1,6 +1,6 @@
 # Project Instructions
 
-Aplikasi Peminjaman Alat — Laravel 13 + MySQL + Blade, tema Alton statis (tanpa build frontend).
+Aplikasi Peminjaman Alat — Laravel 13 + MySQL + Blade, tema Alton statis (tanpa build frontend), Alpine.js + Livewire 4 untuk interaksi reaktif.
 
 ## Graph-first workflow
 

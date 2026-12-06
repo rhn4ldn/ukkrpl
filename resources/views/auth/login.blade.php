@@ -19,8 +19,8 @@
                             {{-- Logo --}}
                             <div class="text-center mb-4">
                                 <a href="{{ url('/') }}">
-                                    <img src="{{ asset('assets/images/logo.jpg') }}" alt="Peminjaman Alat"
-                                        height="110" style="width: auto;">
+                                    <img src="{{ asset('assets/images/branding/rentify-logo-dark.svg') }}" alt="rentify"
+                                        class="rentify-auth-logo">
                                 </a>
                             </div>
 
@@ -69,15 +69,17 @@
                                         Password
                                     </label>
 
-                                    <div class="position-relative">
-                                        <input id="password" type="password"
+                                    <div class="position-relative" x-data="{ show: false }">
+                                        <input id="password" :type="show ? 'text' : 'password'"
                                             class="form-control pe-5 @error('password') is-invalid @enderror"
                                             name="password" required autocomplete="current-password"
                                             placeholder="Masukkan password">
 
                                         <button type="button" id="togglePassword" class="password-toggle"
-                                            aria-label="Tampilkan password">
-                                            <span class="material-icons-outlined" aria-hidden="true">visibility</span>
+                                            x-on:click="show = !show"
+                                            :aria-label="show ? 'Sembunyikan password' : 'Tampilkan password'">
+                                            <span class="material-icons-outlined" aria-hidden="true"
+                                                x-text="show ? 'visibility_off' : 'visibility'">visibility</span>
                                         </button>
                                     </div>
                                     @error('password')

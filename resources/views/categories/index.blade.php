@@ -65,7 +65,8 @@
     </div>
 
     {{-- MODAL TAMBAH / UBAH --}}
-    <div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModalLabel" aria-hidden="true">
+    <div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModalLabel" aria-hidden="true"
+        x-data="modalForm">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">

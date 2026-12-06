@@ -6,8 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Dashboard') | {{ config('app.name') }}</title>
-    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico') }}">
+    @php
+        $sectionTitle = trim((string) View::getSection('title'));
+    @endphp
+    <title>{{ $sectionTitle !== '' ? $sectionTitle . ' | ' . config('app.name') : config('app.name') . ' - Sistem Peminjaman Alat' }}</title>
+    @include('partials.branding-head')
 
     {{-- Tema gelap sebagai default, pilihan pengguna disimpan di browser --}}
     <script>
@@ -26,6 +29,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/app.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/alton-theme.css') }}">
+    @livewireStyles
     @stack('styles')
 </head>
 
@@ -56,8 +60,11 @@
 
                     <ul class="list-unstyled topnav-menu mb-0 d-flex align-items-center">
                         <li class="me-2">
-                            <a href="{{ route('dashboard') }}" class="topbar-brand" aria-label="Peminjaman Alat">
-                                <img src="{{ asset('assets/images/logo.jpg') }}" alt="Logo Peminjaman Alat">
+                            <a href="{{ route('dashboard') }}" class="topbar-brand" aria-label="rentify">
+                                <img src="{{ asset('assets/images/branding/rentify-logo.svg') }}" alt="rentify"
+                                    class="brand-logo brand-logo-light">
+                                <img src="{{ asset('assets/images/branding/rentify-logo-dark.svg') }}" alt="rentify"
+                                    class="brand-logo brand-logo-dark">
                             </a>
                         </li>
                         <li class="d-none d-lg-block">
@@ -105,9 +112,11 @@
                             </div>
                         </li>
                         <li class="theme-switch-item d-flex align-items-center me-2">
-                            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti tema"
-                                title="Ganti tema">
-                                <span class="material-icons-outlined" aria-hidden="true">light_mode</span>
+                            <button type="button" class="theme-toggle" id="themeToggle" x-data
+                                x-on:click="$store.theme.toggle()" :aria-label="$store.theme.label"
+                                :title="$store.theme.label">
+                                <span class="material-icons-outlined" aria-hidden="true"
+                                    x-text="$store.theme.icon">light_mode</span>
                             </button>
                         </li>
                         <li class="dropdown notification-list topbar-dropdown">
@@ -279,7 +288,7 @@
                 <div class="container-fluid">
                     <div class="row">
                         <div class="col-12 text-center">
-                            © {{ date('Y') }} Aplikasi Peminjaman Alat
+                            © {{ date('Y') }} rentify — Pinjam Alat, Lebih Mudah
                         </div>
                     </div>
                 </div>
@@ -328,6 +337,10 @@
     <script src="{{ asset('assets/libs/datatables.net-bs5/js/dataTables.bootstrap5.min.js') }}"></script>
     <script src="{{ asset('assets/js/app.js') }}"></script>
     <script src="{{ asset('assets/js/peminjaman.js') }}"></script>
+
+    {{-- Alpine.js disediakan oleh Livewire; setup didaftarkan lebih dulu. --}}
+    <script src="{{ asset('assets/js/alpine-setup.js') }}"></script>
+    @livewireScripts
 
     @if (session('daily_notifications'))
         <script>

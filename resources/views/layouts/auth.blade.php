@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Login') | {{ config('app.name') }}</title>
-    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico') }}">
+    @include('partials.branding-head')
 
     {{-- Tema gelap sebagai default, pilihan pengguna disimpan di browser --}}
     <script>
@@ -21,19 +21,24 @@
     <link rel="stylesheet" href="{{ asset('assets/css/app.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/alton-theme.css') }}">
+    @livewireStyles
 </head>
 
 <body>
 
-    <button type="button" class="theme-toggle theme-toggle-floating" id="themeToggle" aria-label="Ganti tema"
-        title="Ganti tema">
-        <span class="material-icons-outlined" aria-hidden="true">light_mode</span>
+    <button type="button" class="theme-toggle theme-toggle-floating" id="themeToggle" x-data
+        x-on:click="$store.theme.toggle()" :aria-label="$store.theme.label" :title="$store.theme.label">
+        <span class="material-icons-outlined" aria-hidden="true" x-text="$store.theme.icon">light_mode</span>
     </button>
 
     @yield('content')
 
     <script src="{{ asset('assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/js/peminjaman.js') }}"></script>
+
+    {{-- Alpine.js disediakan oleh Livewire; setup didaftarkan lebih dulu. --}}
+    <script src="{{ asset('assets/js/alpine-setup.js') }}"></script>
+    @livewireScripts
 
 </body>
 

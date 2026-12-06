@@ -77,12 +77,14 @@ Inti masalah yang diselesaikan:
 |---|---|
 | **Bootstrap 5** | Grid, tombol, form, modal, badge. |
 | **Tema Alton** | Template admin statis di `public/assets/css` dan `public/assets/js`. |
-| **jQuery + DataTables** | Tabel dengan pencarian, urutan, dan pagination otomatis. |
+| **jQuery + DataTables** | Tabel dengan pencarian, urutan, dan pagination otomatis (halaman non-Livewire). |
+| **Alpine.js** | Interaksi ringan: modal `data-fill`, validasi form, switch tema, alert otomatis. Alpine dibundel oleh Livewire. |
+| **Livewire 4** | Tabel data peminjaman reaktif: setujui / tolak / serahkan alat tanpa reload halaman. |
 | **Material Icons / Feather** | Ikon antarmuka. |
 | **Nunito** | Font dari fonts.bunny.net. |
-| **JavaScript vanilla** | `public/assets/js/peminjaman.js` untuk modal, pratinjau foto, switch tema, toggle password. |
+| **JavaScript vanilla** | `public/assets/js/peminjaman.js` untuk inisialisasi DataTables dan feather. |
 
-> Tidak ada `npm install`, Vite, React, atau Vue. Semua aset tampilan sudah berupa file statis. Ini membuat proyek ringan dan cocok untuk pembelajaran.
+> Tidak ada `npm install`, Vite, React, atau Vue. Semua aset tampilan berupa file statis; Alpine.js ikut terpasang lewat Livewire. Ini membuat proyek ringan dan cocok untuk pembelajaran.
 
 ### Pendukung
 

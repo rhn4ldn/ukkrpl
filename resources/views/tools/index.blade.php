@@ -177,7 +177,8 @@
 
     @if ($isAdmin)
         {{-- MODAL TAMBAH / UBAH ALAT --}}
-        <div class="modal fade" id="toolModal" tabindex="-1" aria-labelledby="toolModalLabel" aria-hidden="true">
+        <div class="modal fade" id="toolModal" tabindex="-1" aria-labelledby="toolModalLabel" aria-hidden="true"
+            x-data="modalForm">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -252,7 +253,8 @@
 
     @if (! $isPeminjam)
         {{-- MODAL UBAH FOTO ALAT (admin & petugas) --}}
-        <div class="modal fade" id="photoModal" tabindex="-1" aria-labelledby="photoModalLabel" aria-hidden="true">
+        <div class="modal fade" id="photoModal" tabindex="-1" aria-labelledby="photoModalLabel" aria-hidden="true"
+            x-data="modalForm({ photo: true })">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -272,7 +274,8 @@
                             <div class="mb-3">
                                 <label for="tool-photo" class="form-label">Pilih Foto</label>
                                 <input type="file" class="form-control" id="tool-photo" name="photo"
-                                    accept=".jpg,.jpeg,.png,.webp" required data-photo-input>
+                                    accept=".jpg,.jpeg,.png,.webp" required data-photo-input
+                                    x-on:change="onFileChange($event)">
                                 <div class="form-text">Format JPG, JPEG, PNG, atau WEBP. Ukuran maksimal 2 MB.</div>
                             </div>
                         </div>

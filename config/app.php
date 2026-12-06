@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Peminjaman Alat'),
+    'name' => env('APP_NAME', 'Rentify'),
 
     /*
     |--------------------------------------------------------------------------

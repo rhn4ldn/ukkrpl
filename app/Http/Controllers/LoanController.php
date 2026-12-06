@@ -6,6 +6,7 @@ use App\Models\ActivityLog;
 use App\Models\Loan;
 use App\Models\Tool;
 use App\Models\User;
+use App\Services\LoanService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -16,16 +17,7 @@ class LoanController extends Controller
     /** Admin & petugas melihat semua data, peminjam hanya miliknya. */
     public function index(Request $request)
     {
-        $user = auth()->user();
-
-        $loans = Loan::with(['user', 'tool.category', 'loanReturn'])
-            ->when($user->hasRole('peminjam'), fn ($q) => $q->where('user_id', $user->id))
-            ->when(array_key_exists($request->status, Loan::STATUSES), fn ($q) => $q->where('status', $request->status))
-            ->latest('id')
-            ->get();
-
         return view('loans.index', [
-            'loans' => $loans,
             'tools' => Tool::where('available_stock', '>', 0)->orderBy('name')->get(),
         ]);
     }
@@ -129,84 +121,37 @@ class LoanController extends Controller
         return redirect()->route('loans.index')->with('success', 'Data peminjaman berhasil diperbarui.');
     }
 
-    public function destroy(Loan $loan)
+    public function destroy(Loan $loan, LoanService $loans)
     {
-        $description = $this->describe($loan);
-
-        DB::transaction(function () use ($loan) {
-            $loan = Loan::lockForUpdate()->findOrFail($loan->id);
-
-            // Peminjaman yang masih memegang stok: stok dikembalikan dulu.
-            if ($loan->holdsStock()) {
-                Tool::lockForUpdate()->findOrFail($loan->tool_id)->release($loan->quantity);
-            }
-
-            $loan->delete();
-        });
-
-        ActivityLog::record('DELETE', 'Peminjaman', "Menghapus peminjaman {$description}");
+        $loans->delete($loan, auth()->user());
 
         return back()->with('success', 'Data peminjaman berhasil dihapus.');
     }
 
     // ---------- Admin / petugas: proses pengajuan ----------
 
-    public function approve(Loan $loan)
+    public function approve(Loan $loan, LoanService $loans)
     {
-        DB::transaction(function () use ($loan) {
-            $loan = Loan::lockForUpdate()->findOrFail($loan->id);
-            $this->mustBe($loan, Loan::PENDING);
-
-            // Stok dikunci & diperiksa lagi saat disetujui agar tidak melebihi ketersediaan.
-            Tool::lockForUpdate()->findOrFail($loan->tool_id)->reserve($loan->quantity);
-
-            $loan->update(['status' => Loan::APPROVED, 'approved_by' => auth()->id()]);
-        });
-
-        ActivityLog::record('APPROVE', 'Peminjaman', 'Menyetujui peminjaman ' . $this->describe($loan));
+        $loans->approve($loan, auth()->user());
 
         return back()->with('success', 'Peminjaman disetujui, stok alat diperbarui.');
     }
 
-    public function reject(Request $request, Loan $loan)
+    public function reject(Request $request, Loan $loan, LoanService $loans)
     {
         $data = $request->validate(['note' => ['nullable', 'string', 'max:500']]);
 
-        DB::transaction(function () use ($loan, $data) {
-            $loan = Loan::lockForUpdate()->findOrFail($loan->id);
-            $this->mustBe($loan, Loan::PENDING);
-
-            $loan->update([
-                'status' => Loan::REJECTED,
-                'approved_by' => auth()->id(),
-                'note' => $data['note'] ?? $loan->note,
-            ]);
-        });
-
-        ActivityLog::record('REJECT', 'Peminjaman', 'Menolak peminjaman ' . $this->describe($loan));
+        $loans->reject($loan, $data['note'] ?? null, auth()->user());
 
         return back()->with('success', 'Peminjaman ditolak.');
     }
 
     /** Alat yang sudah disetujui diserahkan ke peminjam -> status borrowed. */
-    public function handover(Loan $loan)
+    public function handover(Loan $loan, LoanService $loans)
     {
-        DB::transaction(function () use ($loan) {
-            $loan = Loan::lockForUpdate()->findOrFail($loan->id);
-            $this->mustBe($loan, Loan::APPROVED);
-            $loan->update(['status' => Loan::BORROWED]);
-        });
-
-        ActivityLog::record('BORROW', 'Peminjaman', 'Menyerahkan alat untuk peminjaman ' . $this->describe($loan));
+        $loans->handover($loan, auth()->user());
 
         return back()->with('success', 'Alat diserahkan, status peminjaman menjadi dipinjam.');
-    }
-
-    private function mustBe(Loan $loan, string $status): void
-    {
-        if ($loan->status !== $status) {
-            throw ValidationException::withMessages(['status' => 'Status peminjaman sudah berubah, muat ulang halaman.']);
-        }
     }
 
     private function describe(Loan $loan): string

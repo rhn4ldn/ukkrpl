@@ -28,3 +28,8 @@ Thumbs.db
 
 # graphify generated outputs
 /graphify-out/
+
+# artefak lokal agent (skill & hasil demo)
+/.agents/
+/demo-out/
+skills-lock.json

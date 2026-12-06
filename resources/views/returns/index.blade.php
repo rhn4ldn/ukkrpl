@@ -103,7 +103,8 @@
 
     {{-- MODAL KONFIRMASI PENGEMBALIAN (admin & petugas) --}}
     @unless ($isPeminjam)
-        <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+        <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true"
+            x-data="modalForm">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">

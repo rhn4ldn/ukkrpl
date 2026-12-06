@@ -5,13 +5,13 @@
 
     <meta charset="utf-8">
 
-    <title>Error 404 | Peminjaman Alat</title>
+    <title>Error 404 | Rentify</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Peminjaman Alat">
+    <meta name="description" content="Rentify - Sistem Peminjaman Alat">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico') }}">
+    @include('partials.branding-head')
     <link href="{{ asset('assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style">
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css">
     <link href="{{ asset('assets/css/alton-theme.css') }}" rel="stylesheet" type="text/css">
@@ -46,9 +46,8 @@
 
                                         <div class="mb-4">
                                             <a href="{{ route('dashboard') }}" class="auth-logo">
-                                                <img src="{{ asset('assets/images/logo.jpg') }}"
-                                                    alt="Peminjaman Alat" class="mx-auto" height="110"
-                                                    style="width: auto;">
+                                                <img src="{{ asset('assets/images/branding/rentify-logo.svg') }}" alt="rentify"
+                                                    class="rentify-error-logo mx-auto">
                                             </a>
                                         </div>
 

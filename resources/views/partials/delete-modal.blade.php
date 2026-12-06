@@ -1,6 +1,7 @@
 {{-- Modal konfirmasi hapus. Tombol hapus cukup memakai:
      data-bs-toggle="modal" data-bs-target="#deleteModal" data-action="{url}" data-fill='{"name":"..."}' --}}
-<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true"
+    x-data="modalForm">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
