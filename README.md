@@ -79,7 +79,7 @@ Inti masalah yang diselesaikan:
 | **Tema Rentify** | Template admin statis di `public/assets/css` dan `public/assets/js`. |
 | **jQuery + DataTables** | Tabel dengan pencarian, urutan, dan pagination otomatis (halaman non-Livewire). |
 | **Alpine.js** | Interaksi ringan: modal `data-fill`, validasi form, switch tema, alert otomatis. Alpine dibundel oleh Livewire. |
-| **Livewire 4** | Tabel data peminjaman reaktif: setujui / tolak / serahkan alat tanpa reload halaman. |
+| **Livewire 4** | Tabel data peminjaman reaktif: setujui / tolak tanpa reload halaman. |
 | **Material Icons / Feather** | Ikon antarmuka. |
 | **Nunito** | Font dari fonts.bunny.net. |
 | **JavaScript vanilla** | `public/assets/js/peminjaman.js` untuk inisialisasi DataTables dan feather. |
@@ -103,7 +103,7 @@ Ada tiga peran yang disimpan di kolom `users.role`:
 | Peran | Singkatan | Tugas utama |
 |---|---|---|
 | **Admin** | `admin` | Mengelola semua data master: alat, kategori, pengguna. Bisa membuat/mengubah/menghapus peminjaman & pengembalian, melihat laporan dan log aktivitas. |
-| **Petugas** | `petugas` | Memproses pengajuan: menyetujui, menolak, menyerahkan alat, mengonfirmasi pengembalian, mencetak laporan. Bisa mengubah foto alat. |
+| **Petugas** | `petugas` | Memproses pengajuan: menyetujui, menolak, mengonfirmasi pengembalian, mencetak laporan. Bisa mengubah foto alat. |
 | **Peminjam** | `peminjam` | Melihat daftar alat, mengajukan peminjaman, mengajukan pengembalian, dan hanya melihat data miliknya sendiri. |
 
 Pengecekan peran dilakukan oleh `App\Http\Middleware\RoleMiddleware`:
@@ -176,13 +176,12 @@ Dashboard menyesuaikan isi berdasarkan peran:
 ### 4.6 Peminjaman
 
 - Peminjam mengajukan lewat modal “Ajukan Peminjaman”.
-- Admin bisa menambah peminjaman untuk peminjam mana pun, bahkan langsung berstatus `approved` atau `borrowed`.
-- Filter status: Menunggu, Disetujui, Ditolak, Dipinjam, Selesai.
+- Admin bisa menambah peminjaman untuk peminjam mana pun, bahkan langsung berstatus `borrowed`.
+- Filter status: Menunggu Persetujuan, Sedang Dipinjam, Ditolak, Selesai.
 - Peminjam hanya melihat peminjamannya sendiri.
 - Aksi admin/petugas:
-  - **Setujui** → status `approved`, stok berkurang.
+  - **Setujui** → status langsung `borrowed`, stok berkurang. Tidak ada tahap penyerahan alat terpisah.
   - **Tolak** → status `rejected`, stok tetap.
-  - **Serahkan** → status `borrowed`.
 - Admin bisa mengubah dan menghapus peminjaman.
   - Alat, jumlah, dan peminjam hanya bisa diubah saat status masih `pending`.
   - Menghapus peminjaman yang masih memegang stok akan mengembalikan stok.
@@ -195,7 +194,7 @@ Dashboard menyesuaikan isi berdasarkan peran:
 - Denda dihitung otomatis: **Rp5.000 × jumlah hari terlambat**.
 - Kondisi alat saat kembali: `baik`, `rusak_ringan`, `rusak_berat`.
 - Peminjam hanya bisa mengembalikan peminjaman miliknya sendiri.
-- Pengembalian hanya bisa untuk peminjaman berstatus `borrowed` (peminjam) atau `approved`/`borrowed` (admin).
+- Pengembalian hanya bisa untuk peminjaman berstatus `borrowed` (peminjam). Admin tetap dapat memproses record `approved` lama yang belum sempat dimigrasikan.
 - Satu peminjaman hanya boleh punya satu catatan pengembalian.
 - Admin bisa mengubah dan menghapus pengembalian.
   - Menghapus pengembalian yang sudah `confirmed` akan mengembalikan peminjaman ke `borrowed` dan mengurangi stok lagi.
@@ -211,7 +210,7 @@ Dashboard menyesuaikan isi berdasarkan peran:
 ### 4.9 Log Aktivitas
 
 - Halaman `/log-aktivitas` khusus admin.
-- Mencatat: login, logout, tambah/ubah/hapus data, approve, reject, handover, return request, return confirm.
+- Mencatat: login, logout, tambah/ubah/hapus data, approve, reject, return request, return confirm.
 - Bisa dicari berdasarkan nama pengguna, modul, atau deskripsi.
 - Pagination 20 baris.
 - Menyimpan `user_name` juga, sehingga log tetap terbaca walau akun dihapus.
@@ -328,10 +327,9 @@ Data contoh lain yang ikut dibuat:
 ```mermaid
 flowchart LR
     A[Peminjam mengajukan] -->|status: pending| B{Petugas / Admin}
-    B -->|Setujui| C[approved<br/>stok berkurang]
+    B -->|Setujui| C[borrowed<br/>stok berkurang<br/>langsung aktif]
     B -->|Tolak| D[rejected<br/>stok tetap]
-    C -->|Serahkan alat| E[borrowed]
-    E -->|Peminjam ajukan kembali| F[return requested]
+    C -->|Peminjam ajukan kembali| F[return requested]
     F -->|Petugas konfirmasi| G[returned<br/>stok kembali + denda]
 ```
 
@@ -340,12 +338,11 @@ Urutan status pada tabel `loans`:
 | Status | Arti | Stok |
 |---|---|---|
 | `pending` | Menunggu persetujuan | Belum berkurang |
-| `approved` | Disetujui, alat belum diserahkan | **Berkurang** |
 | `rejected` | Ditolak | Tetap |
-| `borrowed` | Alat sedang dipinjam | **Berkurang** |
+| `borrowed` | Sedang dipinjam / langsung aktif setelah disetujui | **Berkurang** |
 | `returned` | Sudah kembali & dikonfirmasi | **Kembali** |
 
-Kunci penting: **stok hanya berkurang saat `approved`/`borrowed`** (`Loan::holdsStock()`).
+Kunci penting: **stok hanya berkurang saat `borrowed`** (`Loan::holdsStock()`). Status `approved` hanya dipertahankan untuk record lama yang sudah terlanjur memotong stok; record tersebut dinormalisasi ke `borrowed` oleh migrasi tanpa mengubah stok.
 
 ### 7.2 Alur request di dalam Laravel
 
@@ -367,7 +364,7 @@ sequenceDiagram
     C->>DB: mulai transaksi
     C->>Mo: lockForUpdate + reserve stok
     Mo->>DB: UPDATE tools SET available_stock = ...
-    C->>DB: UPDATE loans SET status = approved
+    C->>DB: UPDATE loans SET status = borrowed
     C->>DB: commit
     C->>DB: ActivityLog::record(...)
     C->>V: redirect + flash message
@@ -402,7 +399,7 @@ DB::transaction(function () use ($loan) {
     $loan = Loan::lockForUpdate()->findOrFail($loan->id);
     // stok dikunci & diperiksa ulang
     Tool::lockForUpdate()->findOrFail($loan->tool_id)->reserve($loan->quantity);
-    $loan->update(['status' => Loan::APPROVED, 'approved_by' => auth()->id()]);
+    $loan->update(['status' => Loan::BORROWED, 'approved_by' => auth()->id()]);
 });
 ```
 
@@ -433,7 +430,7 @@ Semua URL didaftarkan di sini, dikelompokkan berdasarkan middleware:
 | `ToolController` | Daftar/cari/filter alat, CRUD alat, upload & hapus foto. |
 | `CategoryController` | CRUD kategori. |
 | `UserController` | CRUD pengguna (admin). |
-| `LoanController` | Pengajuan, approval, reject, handover, CRUD peminjaman. |
+| `LoanController` | Pengajuan, approval, reject, CRUD peminjaman. |
 | `ReturnController` | Pengajuan kembali, konfirmasi, CRUD pengembalian. |
 | `ReportController` | Laporan dengan filter tanggal & status. |
 | `ActivityLogController` | Daftar log + pencarian. |
@@ -597,7 +594,7 @@ erDiagram
         int quantity
         date loan_date
         date due_date
-        enum status "pending|approved|rejected|borrowed|returned"
+        enum status "pending|rejected|borrowed|returned (approved legacy)"
         bigint approved_by FK
         text note
     }
@@ -630,7 +627,7 @@ erDiagram
 | `users` | Akun pengguna | `email` unik, `role` enum, password otomatis di-hash |
 | `categories` | Kategori alat | `name` unik |
 | `tools` | Master alat | `code` unik, `total_stock` vs `available_stock`, `photo` opsional |
-| `loans` | Transaksi peminjaman | 5 status, `approved_by` nullable |
+| `loans` | Transaksi peminjaman | 4 status alur + `approved` legacy, `approved_by` nullable |
 | `returns` | Pengembalian | 1 baris per peminjaman (`loan_id` unik) |
 | `activity_logs` | Jejak audit | `user_id` nullable (`nullOnDelete`) |
 
@@ -668,7 +665,6 @@ erDiagram
 | GET/PUT/DELETE | `/peminjaman/{loan}` | `loans.edit/update/destroy` | Admin | Kelola peminjaman |
 | POST | `/peminjaman/{loan}/setujui` | `loans.approve` | Admin, Petugas | Setujui |
 | POST | `/peminjaman/{loan}/tolak` | `loans.reject` | Admin, Petugas | Tolak |
-| POST | `/peminjaman/{loan}/serahkan` | `loans.handover` | Admin, Petugas | Serahkan alat |
 | GET | `/pengembalian` | `returns.index` | Semua | Daftar pengembalian |
 | POST | `/pengembalian` | `returns.store` | Admin, Peminjam | Ajukan/catat kembali |
 | POST | `/pengembalian/{loanReturn}/konfirmasi` | `returns.confirm` | Admin, Petugas | Konfirmasi |
@@ -696,7 +692,7 @@ erDiagram
 | Peminjam tidak bisa memaksa status/user lain | Hanya admin yang boleh mengisi `status` & `user_id` |
 | Stok tidak pernah negatif | `Tool::reserve()` + `lockForUpdate()` |
 | Approve hanya dari `pending` | `mustBe($loan, Loan::PENDING)` |
-| Handover hanya dari `approved` | `mustBe($loan, Loan::APPROVED)` |
+| Approve langsung mengaktifkan peminjaman | Status diubah ke `borrowed` + `reserve()` dalam satu transaksi |
 | Hapus peminjaman mengembalikan stok | `release()` di dalam transaksi |
 
 ### Pengembalian
@@ -891,7 +887,7 @@ Proyek ini memakai **Graphify** untuk memetakan keterkaitan file, class, dan kon
 |---|---|
 | Feature Test Suite | 45 tes fitur dan helper `TestCase`. |
 | Auth & Master Data Controllers | Auth, dashboard, alat, kategori, pengguna, laporan, profil. |
-| Loan Controller Approval Flow | Alur setujui/tolak/serahkan. |
+| Loan Controller Approval Flow | Alur setujui/tolak langsung ke status borrowed. |
 | Return Controller Flow | Alur pengembalian dan denda. |
 | Database Migrations | Definisi skema. |
 | ActivityLog | Pencatatan audit. |

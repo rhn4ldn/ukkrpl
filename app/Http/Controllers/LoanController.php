@@ -39,7 +39,9 @@ class LoanController extends Controller
 
         if ($isAdmin) {
             $rules['user_id'] = ['required', Rule::exists('users', 'id')->where('role', User::ROLE_PEMINJAM)];
-            $rules['status'] = ['required', Rule::in([Loan::PENDING, Loan::APPROVED, Loan::BORROWED])];
+            // Tidak ada lagi status approved: pengajuan baru hanya pending atau
+            // langsung borrowed (stok dikurangi saat dibuat).
+            $rules['status'] = ['required', Rule::in([Loan::PENDING, Loan::BORROWED])];
         }
 
         $data = $request->validate($rules);
@@ -63,7 +65,7 @@ class LoanController extends Controller
                 'note' => $data['note'] ?? null,
             ]);
 
-            // Admin boleh langsung membuat peminjaman yang sudah disetujui.
+            // Admin boleh langsung membuat peminjaman yang sudah aktif.
             if ($loan->holdsStock()) {
                 $tool->reserve($loan->quantity);
                 $loan->update(['approved_by' => $user->id]);
@@ -134,7 +136,7 @@ class LoanController extends Controller
     {
         $loans->approve($loan, auth()->user());
 
-        return back()->with('success', 'Peminjaman disetujui, stok alat diperbarui.');
+        return back()->with('success', 'Peminjaman disetujui dan langsung berstatus dipinjam, stok alat diperbarui.');
     }
 
     public function reject(Request $request, Loan $loan, LoanService $loans)
@@ -144,14 +146,6 @@ class LoanController extends Controller
         $loans->reject($loan, $data['note'] ?? null, auth()->user());
 
         return back()->with('success', 'Peminjaman ditolak.');
-    }
-
-    /** Alat yang sudah disetujui diserahkan ke peminjam -> status borrowed. */
-    public function handover(Loan $loan, LoanService $loans)
-    {
-        $loans->handover($loan, auth()->user());
-
-        return back()->with('success', 'Alat diserahkan, status peminjaman menjadi dipinjam.');
     }
 
     private function describe(Loan $loan): string

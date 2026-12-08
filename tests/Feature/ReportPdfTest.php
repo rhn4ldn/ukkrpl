@@ -138,6 +138,20 @@ class ReportPdfTest extends TestCase
             ->assertSee('Rp 10.000');
     }
 
+    public function test_filter_status_tidak_lagi_menawarkan_approved(): void
+    {
+        $this->seedReportData();
+
+        $this->actingAs($this->admin)
+            ->get('/laporan')
+            ->assertOk()
+            ->assertDontSee('value="approved"', false)
+            ->assertSee('value="pending"', false)
+            ->assertSee('value="borrowed"', false)
+            ->assertSee('value="rejected"', false)
+            ->assertSee('value="returned"', false);
+    }
+
     public function test_tombol_cetak_membawa_filter_status_yang_aktif(): void
     {
         $this->seedReportData();
@@ -211,6 +225,12 @@ class ReportPdfTest extends TestCase
 
         $this->actingAs($this->admin)->from('/laporan')
             ->get('/laporan?status=status-palsu')
+            ->assertRedirect('/laporan')
+            ->assertSessionHasErrors('status');
+
+        // approved adalah status legacy dan bukan filter alur yang valid lagi.
+        $this->actingAs($this->admin)->from('/laporan')
+            ->get('/laporan?status=approved')
             ->assertRedirect('/laporan')
             ->assertSessionHasErrors('status');
 

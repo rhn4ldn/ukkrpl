@@ -5,7 +5,7 @@
 @section('content')
     @php
         // Alat, jumlah, dan peminjam hanya bisa diubah selama peminjaman masih pending.
-        $locked = $loan && $loan->status !== 'pending';
+        $locked = $loan && $loan->status !== \App\Models\Loan::PENDING;
         // Peta stok tersedia untuk validasi instan di sisi klien.
         $toolStocks = $tools->mapWithKeys(fn ($tool) => [$tool->id => $tool->available_stock]);
         // Nilai awal untuk state Alpine (x-model menimpa value HTML).
@@ -104,9 +104,8 @@
                             <div class="mb-3">
                                 <label for="status" class="form-label">Status Awal <span class="text-danger">*</span></label>
                                 <select class="form-select" id="status" name="status" required>
-                                    <option value="pending" @selected(old('status') === 'pending')>Menunggu (pending)</option>
-                                    <option value="approved" @selected(old('status') === 'approved')>Disetujui (stok langsung berkurang)</option>
-                                    <option value="borrowed" @selected(old('status') === 'borrowed')>Dipinjam (stok langsung berkurang)</option>
+                                    <option value="pending" @selected(old('status') === 'pending')>Menunggu Persetujuan (stok belum berkurang)</option>
+                                    <option value="borrowed" @selected(old('status') === 'borrowed')>Sedang Dipinjam (stok langsung berkurang)</option>
                                 </select>
                             </div>
                         @endunless

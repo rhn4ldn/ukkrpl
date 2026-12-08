@@ -53,7 +53,10 @@ class ReturnController extends Controller
             // Peminjam hanya boleh mengembalikan alat miliknya sendiri.
             abort_unless($isAdmin || $loan->user_id === $user->id, 403);
 
-            $allowed = $isAdmin ? [Loan::APPROVED, Loan::BORROWED] : [Loan::BORROWED];
+            // Peminjam hanya bisa mengembalikan peminjaman yang sudah aktif.
+            // Admin tetap boleh memproses record lama berstatus approved yang
+            // masih memegang stok (kompatibilitas data sebelum migrasi).
+            $allowed = $isAdmin ? Loan::STOCK_HOLDING_STATUSES : [Loan::BORROWED];
             if (! in_array($loan->status, $allowed, true) || $loan->loanReturn()->exists()) {
                 throw ValidationException::withMessages(['loan_id' => 'Peminjaman ini tidak dapat dikembalikan.']);
             }
@@ -101,6 +104,10 @@ class ReturnController extends Controller
             }
 
             $loan = Loan::lockForUpdate()->findOrFail($return->loan_id);
+            if (! $loan->holdsStock()) {
+                throw ValidationException::withMessages(['status' => 'Peminjaman ini tidak dapat dikonfirmasi.']);
+            }
+
             $data['note'] = $data['note'] ?? $return->note; // catatan peminjam dipertahankan
             $this->complete($return, $loan, $data);
         });
@@ -117,7 +124,7 @@ class ReturnController extends Controller
         return view('returns.form', [
             'loanReturn' => null,
             'loans' => Loan::with(['user', 'tool'])
-                ->whereIn('status', [Loan::APPROVED, Loan::BORROWED])
+                ->whereIn('status', Loan::STOCK_HOLDING_STATUSES)
                 ->whereDoesntHave('loanReturn')
                 ->orderBy('id')->get(),
         ]);
@@ -183,7 +190,12 @@ class ReturnController extends Controller
             'confirmed_by' => auth()->id(),
         ])->save();
 
-        Tool::lockForUpdate()->findOrFail($loan->tool_id)->release($loan->quantity);
+        // Stok hanya dikembalikan untuk peminjaman yang memang memegang stok,
+        // sehingga konfirmasi tidak pernah menambah stok dua kali.
+        if ($loan->holdsStock()) {
+            Tool::lockForUpdate()->findOrFail($loan->tool_id)->release($loan->quantity);
+        }
+
         $loan->update(['status' => Loan::RETURNED]);
     }
 

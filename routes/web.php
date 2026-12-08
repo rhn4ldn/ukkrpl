@@ -52,7 +52,6 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/peminjaman/{loan}/setujui', [LoanController::class, 'approve'])->name('loans.approve');
         Route::post('/peminjaman/{loan}/tolak', [LoanController::class, 'reject'])->name('loans.reject');
-        Route::post('/peminjaman/{loan}/serahkan', [LoanController::class, 'handover'])->name('loans.handover');
         Route::post('/pengembalian/{loanReturn}/konfirmasi', [ReturnController::class, 'confirm'])->name('returns.confirm');
 
         Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');

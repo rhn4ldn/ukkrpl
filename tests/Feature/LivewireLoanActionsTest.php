@@ -20,30 +20,33 @@ class LivewireLoanActionsTest extends TestCase
         Livewire::actingAs($petugas)
             ->test(LoansTable::class)
             ->call('approve', $loan->id)
-            ->assertHasNoErrors();
+            ->assertHasNoErrors()
+            ->assertDontSee('Serahkan Alat');
 
-        $this->assertSame('approved', $loan->fresh()->status);
+        $this->assertSame('borrowed', $loan->fresh()->status);
         $this->assertSame(4, $tool->fresh()->available_stock);
         $this->assertDatabaseHas('activity_logs', ['module' => 'Peminjaman', 'action' => 'APPROVE']);
     }
 
-    public function test_petugas_menyerahkan_alat_yang_sudah_disetujui(): void
+    public function test_persetujuan_ganda_tidak_mengurangi_stok_dua_kali(): void
     {
         $petugas = $this->makeUser('petugas');
-        $loan = $this->makeLoan($this->makeUser(), $this->makeTool(5), 'approved');
+        $tool = $this->makeTool(5);
+        $loan = $this->makeLoan($this->makeUser(), $tool, 'pending', 2);
 
-        Livewire::actingAs($petugas)
-            ->test(LoansTable::class)
-            ->call('handover', $loan->id)
-            ->assertHasNoErrors();
+        $component = Livewire::actingAs($petugas)->test(LoansTable::class);
+        $component->call('approve', $loan->id)->assertHasNoErrors();
+        $component->call('approve', $loan->id)->assertSet('feedbackType', 'danger');
 
         $this->assertSame('borrowed', $loan->fresh()->status);
+        $this->assertSame(3, $tool->fresh()->available_stock);
     }
 
     public function test_petugas_menolak_peminjaman_dengan_catatan(): void
     {
         $petugas = $this->makeUser('petugas');
-        $loan = $this->makeLoan($this->makeUser(), $this->makeTool(5));
+        $tool = $this->makeTool(5);
+        $loan = $this->makeLoan($this->makeUser(), $tool);
 
         Livewire::actingAs($petugas)
             ->test(LoansTable::class)
@@ -55,6 +58,7 @@ class LivewireLoanActionsTest extends TestCase
         $loan->refresh();
         $this->assertSame('rejected', $loan->status);
         $this->assertSame('Stok sedang dipakai acara lain', $loan->note);
+        $this->assertSame(5, $tool->fresh()->available_stock);
     }
 
     public function test_peminjam_tidak_boleh_menyetujui_melalui_komponen(): void

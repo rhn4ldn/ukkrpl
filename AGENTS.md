@@ -30,5 +30,5 @@ Aset template (`public/assets/css`, `fonts`, `images`, `libs`) dan runtime (`sto
 ## Project notes
 
 - Role: `admin`, `petugas`, `peminjam`; dicek oleh `App\Http\Middleware\RoleMiddleware`.
-- Alur: `pending` → `approved`/`rejected` → `borrowed` → `returned`; stok dan denda ada di `Loan`, `Tool`, `LoanReturn`.
+- Alur: `pending` → `borrowed` (setujui, stok langsung berkurang) atau `rejected` (tolak, stok tetap) → `returned` (konfirmasi pengembalian). Status `approved` hanya untuk data lama dan dinormalisasi ke `borrowed` tanpa mengubah stok; stok dan denda ada di `Loan`, `Tool`, `LoanReturn`.
 - Semua aksi penting dicatat lewat `ActivityLog::record()`.

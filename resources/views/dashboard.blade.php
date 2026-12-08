@@ -63,6 +63,8 @@
             :label="$isPeminjam ? 'Alat Sedang Saya Pinjam' : 'Alat Sedang Dipinjam'" :value="$stats['borrowedTools']" />
         <x-stat-card icon="schedule" color="warning"
             :label="$isPeminjam ? 'Pengajuan Saya Menunggu' : 'Menunggu Persetujuan'" :value="$stats['pendingLoans']" />
+        <x-stat-card icon="block" color="danger"
+            :label="$isPeminjam ? 'Pengajuan Saya Ditolak' : 'Pengajuan Ditolak'" :value="$stats['rejectedLoans']" />
         <x-stat-card icon="assignment" color="primary"
             :label="$isPeminjam ? 'Total Peminjaman Saya' : 'Total Peminjaman'" :value="$stats['totalLoans']" />
         <x-stat-card icon="keyboard_return" color="success"

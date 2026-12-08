@@ -26,7 +26,7 @@ class ReportController extends Controller
 
         $summary = [
             'total' => $loans->count(),
-            'borrowed' => $loans->where('status', Loan::BORROWED)->count(),
+            'borrowed' => $loans->whereIn('status', Loan::STOCK_HOLDING_STATUSES)->count(),
             'returned' => $loans->where('status', Loan::RETURNED)->count(),
             'fines' => $loans->sum(fn (Loan $loan) => $loan->loanReturn?->isConfirmed()
                 ? (int) $loan->loanReturn->fine

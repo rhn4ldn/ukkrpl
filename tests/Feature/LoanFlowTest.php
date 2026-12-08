@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\LoansTable;
 use App\Models\Loan;
 use App\Models\LoanReturn;
+use App\Services\LoanService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -77,7 +79,26 @@ class LoanFlowTest extends TestCase
         $this->assertSame(5, $tool->fresh()->available_stock);
     }
 
-    public function test_petugas_menyetujui_peminjaman_dan_stok_berkurang(): void
+    public function test_peminjam_melihat_label_status_alur_baru(): void
+    {
+        $peminjam = $this->makeUser();
+        $tool = $this->makeTool(10);
+
+        $this->makeLoan($peminjam, $tool, 'pending');
+        $this->makeLoan($peminjam, $tool, 'borrowed');
+        $this->makeLoan($peminjam, $tool, 'rejected');
+        $this->makeLoan($peminjam, $tool, 'returned');
+
+        $this->actingAs($peminjam)->get('/peminjaman')
+            ->assertOk()
+            ->assertSee('Menunggu Persetujuan')
+            ->assertSee('Sedang Dipinjam')
+            ->assertSee('Ditolak')
+            ->assertSee('Selesai')
+            ->assertDontSee('Disetujui');
+    }
+
+    public function test_petugas_menyetujui_peminjaman_langsung_borrowed_dan_stok_berkurang(): void
     {
         $petugas = $this->makeUser('petugas');
         $tool = $this->makeTool(5);
@@ -86,13 +107,15 @@ class LoanFlowTest extends TestCase
         $this->actingAs($petugas)->post("/peminjaman/{$loan->id}/setujui")->assertSessionHas('success');
 
         $loan->refresh();
-        $this->assertSame('approved', $loan->status);
+        $this->assertSame('borrowed', $loan->status);
         $this->assertSame($petugas->id, $loan->approved_by);
         $this->assertSame(3, $tool->fresh()->available_stock);
+        $this->assertDatabaseMissing('loans', ['id' => $loan->id, 'status' => 'approved']);
         $this->assertDatabaseHas('activity_logs', ['user_id' => $petugas->id, 'action' => 'APPROVE']);
 
         // tidak bisa disetujui dua kali (stok tidak berkurang lagi)
         $this->actingAs($petugas)->post("/peminjaman/{$loan->id}/setujui")->assertSessionHasErrors('status');
+        $this->assertSame('borrowed', $loan->fresh()->status);
         $this->assertSame(3, $tool->fresh()->available_stock);
     }
 
@@ -106,12 +129,32 @@ class LoanFlowTest extends TestCase
         $this->actingAs($petugas)->post("/peminjaman/{$a->id}/setujui")->assertSessionHasNoErrors();
         $this->actingAs($petugas)->post("/peminjaman/{$b->id}/setujui")->assertSessionHasErrors('stock');
 
-        $this->assertSame('approved', $a->fresh()->status);
+        $this->assertSame('borrowed', $a->fresh()->status);
         $this->assertSame('pending', $b->fresh()->status);
         $this->assertSame(1, $tool->fresh()->available_stock);
     }
 
-    public function test_petugas_menolak_peminjaman_stok_tetap(): void
+    public function test_hanya_pengajuan_pending_yang_dapat_disetujui(): void
+    {
+        $petugas = $this->makeUser('petugas');
+        $tool = $this->makeTool(10);
+        $loans = [
+            $this->makeLoan($this->makeUser(), $tool, 'borrowed'),
+            $this->makeLoan($this->makeUser(), $tool, 'rejected'),
+            $this->makeLoan($this->makeUser(), $tool, 'returned'),
+        ];
+
+        foreach ($loans as $loan) {
+            $this->actingAs($petugas)->post("/peminjaman/{$loan->id}/setujui")
+                ->assertSessionHasErrors('status');
+
+            $this->assertSame($loan->status, $loan->fresh()->status);
+        }
+
+        $this->assertSame(10, $tool->fresh()->available_stock);
+    }
+
+    public function test_petugas_menolak_peminjaman_dan_stok_tetap(): void
     {
         $petugas = $this->makeUser('petugas');
         $tool = $this->makeTool(5);
@@ -121,8 +164,15 @@ class LoanFlowTest extends TestCase
 
         $this->assertSame('rejected', $loan->fresh()->status);
         $this->assertSame('Sedang dipakai', $loan->fresh()->note);
+        $this->assertSame($tool->id, $loan->fresh()->tool_id);
         $this->assertSame(5, $tool->fresh()->available_stock);
         $this->assertDatabaseHas('activity_logs', ['action' => 'REJECT']);
+
+        // pengajuan yang sudah ditolak tidak bisa disetujui/ditolak lagi
+        $this->actingAs($petugas)->post("/peminjaman/{$loan->id}/setujui")->assertSessionHasErrors('status');
+        $this->actingAs($petugas)->post("/peminjaman/{$loan->id}/tolak")->assertSessionHasErrors('status');
+        $this->assertSame('rejected', $loan->fresh()->status);
+        $this->assertSame(5, $tool->fresh()->available_stock);
     }
 
     public function test_alur_lengkap_pinjam_sampai_kembali(): void
@@ -135,9 +185,8 @@ class LoanFlowTest extends TestCase
         $this->actingAs($peminjam)->post('/peminjaman', $this->pengajuan(['tool_id' => $tool->id]));
         $loan = Loan::firstOrFail();
 
-        // 2. setujui + serahkan
-        $this->actingAs($petugas)->post("/peminjaman/{$loan->id}/setujui");
-        $this->actingAs($petugas)->post("/peminjaman/{$loan->id}/serahkan");
+        // 2. setujui -> langsung borrowed, tanpa tahap penyerahan alat
+        $this->actingAs($petugas)->post("/peminjaman/{$loan->id}/setujui")->assertSessionHasNoErrors();
         $this->assertSame('borrowed', $loan->fresh()->status);
         $this->assertSame(3, $tool->fresh()->available_stock);
 
@@ -160,7 +209,7 @@ class LoanFlowTest extends TestCase
         $this->assertSame('Lengkap', $return->fresh()->note);
         $this->assertDatabaseHas('activity_logs', ['action' => 'RETURN', 'user_id' => $petugas->id]);
 
-        // tidak bisa dikonfirmasi dua kali
+        // tidak bisa dikonfirmasi dua kali (stok tidak bertambah dua kali)
         $this->actingAs($petugas)->post("/pengembalian/{$return->id}/konfirmasi", [
             'return_date' => today()->toDateString(), 'condition' => 'baik',
         ])->assertSessionHasErrors('status');
@@ -195,31 +244,41 @@ class LoanFlowTest extends TestCase
         $this->assertDatabaseCount('returns', 0);
     }
 
-    public function test_pengembalian_hanya_untuk_peminjaman_berstatus_borrowed(): void
+    public function test_pengembalian_hanya_untuk_peminjaman_borrowed(): void
     {
         $peminjam = $this->makeUser();
-        $loan = $this->makeLoan($peminjam, $this->makeTool(), 'pending');
+        $tool = $this->makeTool();
 
-        $this->actingAs($peminjam)->post('/pengembalian', ['loan_id' => $loan->id, 'condition' => 'baik'])
-            ->assertSessionHasErrors('loan_id');
+        $pending = $this->makeLoan($peminjam, $tool, 'pending');
+        $rejected = $this->makeLoan($peminjam, $tool, 'rejected');
+
+        foreach ([$pending, $rejected] as $loan) {
+            $this->actingAs($peminjam)->post('/pengembalian', ['loan_id' => $loan->id, 'condition' => 'baik'])
+                ->assertSessionHasErrors('loan_id');
+        }
+
         $this->actingAs($peminjam)->post('/pengembalian', [])->assertSessionHasErrors(['loan_id', 'condition']);
+        $this->assertDatabaseCount('returns', 0);
     }
 
-    public function test_admin_crud_peminjaman_menjaga_stok_tetap_konsisten(): void
+    public function test_admin_dapat_membuat_peminjaman_langsung_borrowed_dan_stok_konsisten(): void
     {
         $admin = $this->makeUser('admin');
         $peminjam = $this->makeUser();
         $tool = $this->makeTool(5);
 
-        // tambah langsung berstatus approved -> stok berkurang
+        // tambah langsung berstatus borrowed -> stok berkurang
         $this->actingAs($admin)->post('/peminjaman', [
             'user_id' => $peminjam->id, 'tool_id' => $tool->id, 'quantity' => 2,
-            'loan_date' => today()->toDateString(), 'due_date' => today()->addDays(2)->toDateString(), 'status' => 'approved',
+            'loan_date' => today()->toDateString(), 'due_date' => today()->addDays(2)->toDateString(), 'status' => 'borrowed',
         ])->assertSessionHasNoErrors();
+
         $loan = Loan::firstOrFail();
+        $this->assertSame('borrowed', $loan->status);
+        $this->assertSame($admin->id, $loan->approved_by);
         $this->assertSame(3, $tool->fresh()->available_stock);
 
-        // ubah tanggal (alat & jumlah terkunci setelah approved)
+        // ubah tanggal (alat & jumlah terkunci setelah borrowed)
         $this->actingAs($admin)->put("/peminjaman/{$loan->id}", [
             'loan_date' => today()->toDateString(), 'due_date' => today()->addDays(9)->toDateString(), 'quantity' => 4,
         ])->assertSessionHasNoErrors();
@@ -228,6 +287,21 @@ class LoanFlowTest extends TestCase
 
         // hapus -> stok kembali
         $this->actingAs($admin)->delete("/peminjaman/{$loan->id}");
+        $this->assertDatabaseCount('loans', 0);
+        $this->assertSame(5, $tool->fresh()->available_stock);
+    }
+
+    public function test_admin_tidak_bisa_membuat_peminjaman_dengan_status_approved(): void
+    {
+        $admin = $this->makeUser('admin');
+        $peminjam = $this->makeUser();
+        $tool = $this->makeTool(5);
+
+        $this->actingAs($admin)->post('/peminjaman', [
+            'user_id' => $peminjam->id, 'tool_id' => $tool->id, 'quantity' => 2,
+            'loan_date' => today()->toDateString(), 'due_date' => today()->addDays(2)->toDateString(), 'status' => 'approved',
+        ])->assertSessionHasErrors('status');
+
         $this->assertDatabaseCount('loans', 0);
         $this->assertSame(5, $tool->fresh()->available_stock);
     }
@@ -260,6 +334,28 @@ class LoanFlowTest extends TestCase
         $this->assertSame(3, $tool->fresh()->available_stock);
     }
 
+    public function test_fitur_handover_sudah_dihapus_dari_route_dan_ui(): void
+    {
+        $petugas = $this->makeUser('petugas');
+        $tool = $this->makeTool(5);
+        $loan = $this->makeLoan($this->makeUser(), $tool, 'pending', 2);
+        $this->makeLoan($this->makeUser(), $tool, 'borrowed', 1);
+
+        $this->actingAs($petugas)->get('/peminjaman')
+            ->assertOk()
+            ->assertSee('Setujui')
+            ->assertSee('Tolak')
+            ->assertSee('Sedang Dipinjam')
+            ->assertDontSee('Serahkan Alat');
+
+        $this->actingAs($petugas)->post("/peminjaman/{$loan->id}/serahkan")->assertNotFound();
+
+        $this->assertSame('pending', $loan->fresh()->status);
+        $this->assertSame(5, $tool->fresh()->available_stock);
+        $this->assertFalse(method_exists(LoanService::class, 'handover'));
+        $this->assertFalse(method_exists(LoansTable::class, 'handover'));
+    }
+
     public function test_laporan_dapat_dilihat_petugas_dengan_filter(): void
     {
         $petugas = $this->makeUser('petugas');
@@ -269,18 +365,38 @@ class LoanFlowTest extends TestCase
         $this->makeLoan($peminjam, $tool, 'rejected');
 
         $this->actingAs($petugas)->get('/laporan')->assertOk()
-            ->assertSee($peminjam->name)->assertSee($tool->name)->assertSee('Cetak Laporan');
-        $this->actingAs($petugas)->get('/laporan?status=rejected')->assertOk()->assertSee('<td>Ditolak</td>', false)->assertDontSee('<td>Menunggu</td>', false);
+            ->assertSee($peminjam->name)->assertSee($tool->name)->assertSee('Cetak Laporan')
+            ->assertDontSee('value="approved"', false);
+
+        $this->actingAs($petugas)->get('/laporan?status=rejected')->assertOk()->assertSee('<td>Ditolak</td>', false)->assertDontSee('<td>Menunggu Persetujuan</td>', false);
+
+        // approved bukan lagi status alur yang valid untuk filter laporan
+        $this->actingAs($petugas)->from('/laporan')->get('/laporan?status=approved')
+            ->assertRedirect('/laporan')->assertSessionHasErrors('status');
+
         $this->actingAs($petugas)->get('/laporan?start_date=2025-01-02&end_date=2025-01-01')->assertSessionHasErrors('end_date');
     }
 
     public function test_dashboard_menampilkan_statistik_dari_database(): void
     {
         $tool = $this->makeTool(5);
-        $this->makeLoan($this->makeUser(), $tool, 'pending');
+        $peminjam = $this->makeUser();
+        $this->makeLoan($peminjam, $tool, 'pending');
+        $this->makeLoan($peminjam, $tool, 'rejected');
+        $this->makeLoan($peminjam, $tool, 'borrowed', 2);
+        $this->makeLoan($peminjam, $tool, 'returned');
+        $tool->update(['available_stock' => 2]);
 
         $this->actingAs($this->makeUser('petugas'))->get('/dashboard')
-            ->assertOk()->assertSee('Total Alat')->assertSee('Menunggu Persetujuan');
+            ->assertOk()->assertSee('Total Alat')->assertSee('Menunggu Persetujuan')->assertSee('Pengajuan Ditolak')
+            ->assertViewHas('stats', function (array $stats) {
+                return $stats['pendingLoans'] === 1
+                    && $stats['rejectedLoans'] === 1
+                    && $stats['returnedLoans'] === 1
+                    && $stats['totalLoans'] === 4
+                    && $stats['borrowedTools'] === 3;
+            });
+
         $this->actingAs($this->makeUser('admin'))->get('/dashboard')->assertOk()->assertSee('Log Aktivitas');
     }
 }

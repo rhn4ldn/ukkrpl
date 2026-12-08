@@ -52,19 +52,7 @@ class LoansTable extends Component
 
         try {
             $loans->approve(Loan::findOrFail($loanId), auth()->user());
-            $this->notify('Peminjaman disetujui, stok alat diperbarui.');
-        } catch (ValidationException $e) {
-            $this->notifyError($e);
-        }
-    }
-
-    public function handover(int $loanId, LoanService $loans): void
-    {
-        $this->ensureCanProcess();
-
-        try {
-            $loans->handover(Loan::findOrFail($loanId), auth()->user());
-            $this->notify('Alat diserahkan, status peminjaman menjadi dipinjam.');
+            $this->notify('Peminjaman disetujui dan langsung berstatus dipinjam, stok alat diperbarui.');
         } catch (ValidationException $e) {
             $this->notifyError($e);
         }

@@ -15,16 +15,24 @@ use Illuminate\Validation\ValidationException;
  */
 class LoanService
 {
+    /** Setujui pengajuan: stok langsung dipesan dan status menjadi borrowed. */
     public function approve(Loan $loan, User $actor): void
     {
         DB::transaction(function () use ($loan, $actor) {
             $loan = Loan::lockForUpdate()->findOrFail($loan->id);
+
+            // Hanya pending yang boleh disetujui. Ini juga mencegah dua
+            // persetujuan (atau klik ganda) memotong stok lebih dari sekali.
             $this->mustBe($loan, Loan::PENDING);
 
-            // Stok dikunci & diperiksa lagi saat disetujui agar tidak melebihi ketersediaan.
+            // Stok dikunci & diperiksa lagi saat disetujui agar tidak melebihi
+            // ketersediaan. reserve() menolak jumlah yang melebihi stok tersedia.
             Tool::lockForUpdate()->findOrFail($loan->tool_id)->reserve($loan->quantity);
 
-            $loan->update(['status' => Loan::APPROVED, 'approved_by' => $actor->id]);
+            $loan->update([
+                'status' => Loan::BORROWED,
+                'approved_by' => $actor->id,
+            ]);
         });
 
         ActivityLog::record('APPROVE', 'Peminjaman', 'Menyetujui peminjaman ' . $this->describe($loan));
@@ -44,17 +52,6 @@ class LoanService
         });
 
         ActivityLog::record('REJECT', 'Peminjaman', 'Menolak peminjaman ' . $this->describe($loan));
-    }
-
-    public function handover(Loan $loan, User $actor): void
-    {
-        DB::transaction(function () use ($loan) {
-            $loan = Loan::lockForUpdate()->findOrFail($loan->id);
-            $this->mustBe($loan, Loan::APPROVED);
-            $loan->update(['status' => Loan::BORROWED]);
-        });
-
-        ActivityLog::record('BORROW', 'Peminjaman', 'Menyerahkan alat untuk peminjaman ' . $this->describe($loan));
     }
 
     public function delete(Loan $loan, User $actor): void

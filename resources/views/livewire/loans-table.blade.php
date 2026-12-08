@@ -73,7 +73,7 @@
                                     <td class="text-center">
                                         <div class="rentify-actions">
                                             {{-- Admin & petugas: memproses pengajuan tanpa reload --}}
-                                            @if ($canProcess && $loan->status === 'pending')
+                                            @if ($canProcess && $loan->status === \App\Models\Loan::PENDING)
                                                 <button type="button" class="rentify-action rentify-action--primary"
                                                     wire:click="approve({{ $loan->id }})"
                                                     wire:loading.attr="disabled"
@@ -84,15 +84,8 @@
                                                     wire:target="startReject({{ $loan->id }})">Tolak</button>
                                             @endif
 
-                                            @if ($canProcess && $loan->status === 'approved')
-                                                <button type="button" class="rentify-action rentify-action--dark"
-                                                    wire:click="handover({{ $loan->id }})"
-                                                    wire:loading.attr="disabled"
-                                                    wire:target="handover({{ $loan->id }})">Serahkan Alat</button>
-                                            @endif
-
                                             {{-- Peminjam: mengajukan pengembalian --}}
-                                            @if ($isPeminjam && $loan->status === 'borrowed' && ! $return)
+                                            @if ($isPeminjam && $loan->status === \App\Models\Loan::BORROWED && ! $return)
                                                 <button type="button" class="rentify-action rentify-action--primary" data-bs-toggle="modal"
                                                     data-bs-target="#returnRequestModal" data-reset
                                                     data-fill="{{ json_encode(['loan_id' => $loan->id, 'name' => $loan->tool->name]) }}">

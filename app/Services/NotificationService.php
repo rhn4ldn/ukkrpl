@@ -55,7 +55,7 @@ class NotificationService
         $tomorrow = $today->copy()->addDay();
 
         $loans = Loan::with(['tool', 'user'])
-            ->whereIn('status', [Loan::APPROVED, Loan::BORROWED])
+            ->whereIn('status', Loan::STOCK_HOLDING_STATUSES)
             ->whereNotNull('due_date')
             ->whereDate('due_date', '<=', $tomorrow->toDateString())
             ->when(

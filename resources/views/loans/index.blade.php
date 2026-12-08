@@ -28,7 +28,7 @@
         </div>
     </div>
 
-    {{-- Tabel reaktif: setujui / tolak / serahkan tanpa reload (Livewire) --}}
+    {{-- Tabel reaktif: setujui / tolak tanpa reload (Livewire) --}}
     <livewire:loans-table />
 
     {{-- MODAL PENGAJUAN PEMINJAMAN & PENGEMBALIAN (peminjam) --}}

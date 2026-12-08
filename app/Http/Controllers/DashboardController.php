@@ -20,15 +20,16 @@ class DashboardController extends Controller
             'totalTools' => Tool::sum('total_stock'),
             'availableTools' => Tool::sum('available_stock'),
             'borrowedTools' => $isPeminjam
-                ? $loans()->whereIn('status', [Loan::APPROVED, Loan::BORROWED])->sum('quantity')
+                ? $loans()->whereIn('status', Loan::STOCK_HOLDING_STATUSES)->sum('quantity')
                 : Tool::sum('total_stock') - Tool::sum('available_stock'),
             'pendingLoans' => $loans()->where('status', Loan::PENDING)->count(),
+            'rejectedLoans' => $loans()->where('status', Loan::REJECTED)->count(),
             'totalLoans' => $loans()->count(),
             'returnedLoans' => $loans()->where('status', Loan::RETURNED)->count(),
         ];
 
         $overdueLoans = $loans()->with(['user', 'tool'])
-            ->whereIn('status', [Loan::APPROVED, Loan::BORROWED])
+            ->whereIn('status', Loan::STOCK_HOLDING_STATUSES)
             ->whereDate('due_date', '<', today())
             ->orderBy('due_date')->limit(10)->get();
 
