@@ -2,28 +2,14 @@
 
 @section('title', 'Laporan')
 
-@push('styles')
-    <style>
-        .print-only { display: none; }
-
-        @media print {
-            .topbar-custom, .app-sidebar-menu, .footer, .no-print, .page-title-box, .alert { display: none !important; }
-            .print-only { display: block; }
-            .content-page { margin: 0 !important; padding: 0 !important; }
-            .card { box-shadow: none !important; border: 0 !important; }
-            body { background: #fff !important; }
-        }
-    </style>
-@endpush
-
 @section('content')
     <div class="row no-print">
         <div class="col-12">
             <div class="page-title-box">
                 <div class="page-title-right">
-                    <button type="button" class="btn btn-primary" onclick="window.print()">
+                    <a href="{{ route('reports.pdf', $filters) }}" class="btn btn-primary">
                         <span class="material-icons-outlined" aria-hidden="true">print</span> Cetak Laporan
-                    </button>
+                    </a>
                 </div>
                 <h4 class="page-title">Laporan</h4>
             </div>
@@ -38,18 +24,18 @@
                     <form method="GET" action="{{ route('reports.index') }}" class="row g-2 align-items-end">
                         <div class="col-md-3">
                             <label for="start_date" class="form-label">Dari Tanggal Pinjam</label>
-                            <input type="date" class="form-control" id="start_date" name="start_date" value="{{ request('start_date') }}">
+                            <input type="date" class="form-control" id="start_date" name="start_date" value="{{ $filters['start_date'] }}">
                         </div>
                         <div class="col-md-3">
                             <label for="end_date" class="form-label">Sampai Tanggal Pinjam</label>
-                            <input type="date" class="form-control" id="end_date" name="end_date" value="{{ request('end_date') }}">
+                            <input type="date" class="form-control" id="end_date" name="end_date" value="{{ $filters['end_date'] }}">
                         </div>
                         <div class="col-md-3">
                             <label for="status" class="form-label">Status</label>
                             <select class="form-select" id="status" name="status">
                                 <option value="">Semua Status</option>
                                 @foreach (\App\Models\Loan::STATUSES as $value => $label)
-                                    <option value="{{ $value }}" @selected(request('status') === $value)>{{ $label }}</option>
+                                    <option value="{{ $value }}" @selected($filters['status'] === $value)>{{ $label }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -68,12 +54,7 @@
             <div class="card">
                 <div class="card-body">
 
-                    <div class="print-only text-center mb-3">
-                        <h4 class="mb-1">LAPORAN PEMINJAMAN DAN PENGEMBALIAN ALAT</h4>
-                        <small>Dicetak {{ now()->format('d/m/Y H:i') }} oleh {{ auth()->user()->name }}</small>
-                    </div>
-
-                    <h4 class="header-title no-print">Laporan Peminjaman &amp; Pengembalian ({{ $loans->count() }} data)</h4>
+                    <h4 class="header-title">Laporan Peminjaman &amp; Pengembalian ({{ $loans->count() }} data)</h4>
 
                     <div class="table-responsive">
                         <table class="table table-bordered align-middle mb-0">

@@ -56,6 +56,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/pengembalian/{loanReturn}/konfirmasi', [ReturnController::class, 'confirm'])->name('returns.confirm');
 
         Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/laporan/pdf', [ReportController::class, 'exportPdf'])->name('reports.pdf');
     });
 
     // ---------- Admin saja ----------
