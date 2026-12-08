@@ -33,7 +33,7 @@
     </div>
 
     {{-- PENCARIAN & FILTER (server-side, tetap bekerja bersama pagination) --}}
-    <form method="GET" action="{{ route('tools.index') }}" class="alton-tool-toolbar mb-4">
+    <form method="GET" action="{{ route('tools.index') }}" class="rentify-tool-toolbar mb-4">
         <div class="row g-2 align-items-end">
             <div class="col-12 col-md-6 col-lg-4">
                 <label for="tool-search" class="form-label">Cari Alat</label>
@@ -74,15 +74,15 @@
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3">
         @forelse ($tools as $tool)
             <div class="col">
-                <div class="card alton-tool-card h-100">
-                    <div class="alton-tool-card-photo">
+                <div class="card rentify-tool-card h-100">
+                    <div class="rentify-tool-card-photo">
                         <img src="{{ $tool->photo_url }}" alt="Foto {{ $tool->name }}" loading="lazy"
                             width="800" height="600">
                     </div>
 
                     <div class="card-body d-flex flex-column">
-                        <h5 class="alton-tool-card-title">{{ $tool->name }}</h5>
-                        <div class="alton-tool-card-code">
+                        <h5 class="rentify-tool-card-title">{{ $tool->name }}</h5>
+                        <div class="rentify-tool-card-code">
                             <span class="material-icons-outlined" aria-hidden="true">qr_code</span> {{ $tool->code }}
                         </div>
 
@@ -94,26 +94,26 @@
                             <x-status-badge :status="$tool->available_stock > 0 ? 'available' : 'unavailable'" />
                         </div>
 
-                        <div class="alton-tool-card-stock mb-3">
+                        <div class="rentify-tool-card-stock mb-3">
                             <span class="material-icons-outlined" aria-hidden="true">inventory_2</span>
                             Tersedia {{ $tool->available_stock }} dari {{ $tool->total_stock }}
                         </div>
 
-                        <div class="alton-tool-card-actions mt-auto">
+                        <div class="rentify-tool-card-actions mt-auto">
                             @if ($isPeminjam)
                                 @if ($tool->available_stock > 0)
-                                    <button type="button" class="btn btn-primary alton-tool-action" data-bs-toggle="modal"
+                                    <button type="button" class="btn btn-primary rentify-tool-action" data-bs-toggle="modal"
                                         data-bs-target="#loanRequestModal"
                                         data-fill="{{ json_encode(['tool_id' => $tool->id]) }}">
                                         <span class="material-icons-outlined" aria-hidden="true">assignment_return</span> Ajukan Pinjam
                                     </button>
                                 @else
-                                    <button type="button" class="btn btn-primary alton-tool-action" disabled>
+                                    <button type="button" class="btn btn-primary rentify-tool-action" disabled>
                                         <span class="material-icons-outlined" aria-hidden="true">assignment_return</span> Ajukan Pinjam
                                     </button>
                                 @endif
                             @else
-                                <button type="button" class="btn btn-outline-primary alton-tool-action" data-bs-toggle="modal"
+                                <button type="button" class="btn btn-outline-primary rentify-tool-action" data-bs-toggle="modal"
                                     data-bs-target="#photoModal" data-action="{{ route('tools.photo.update', $tool) }}"
                                     data-title="Ubah Foto: {{ $tool->name }}"
                                     data-photo-url="{{ $tool->photo_url }}">
@@ -121,7 +121,7 @@
                                 </button>
 
                                 @if ($tool->photo)
-                                    <button type="button" class="btn btn-outline-danger alton-tool-action"
+                                    <button type="button" class="btn btn-outline-danger rentify-tool-action"
                                         data-bs-toggle="modal" data-bs-target="#deleteModal"
                                         data-action="{{ route('tools.photo.delete', $tool) }}"
                                         data-fill="{{ json_encode(['name' => 'foto alat ' . $tool->name]) }}">
@@ -131,7 +131,7 @@
 
                                 @if ($isAdmin)
                                     <div class="d-flex gap-2">
-                                        <button type="button" class="btn btn-warning alton-tool-action flex-fill"
+                                        <button type="button" class="btn btn-warning rentify-tool-action flex-fill"
                                             data-bs-toggle="modal" data-bs-target="#toolModal" data-title="Ubah Alat"
                                             data-method="PUT" data-action="{{ route('tools.update', $tool) }}"
                                             data-fill="{{ json_encode([
@@ -144,7 +144,7 @@
                                             ]) }}">
                                             <span class="material-icons-outlined" aria-hidden="true">edit</span> Ubah Data
                                         </button>
-                                        <button type="button" class="btn btn-danger alton-tool-action flex-fill"
+                                        <button type="button" class="btn btn-danger rentify-tool-action flex-fill"
                                             data-bs-toggle="modal" data-bs-target="#deleteModal"
                                             data-action="{{ route('tools.destroy', $tool) }}"
                                             data-fill="{{ json_encode(['name' => $tool->name]) }}">
@@ -170,7 +170,7 @@
     </div>
 
     @if ($tools->hasPages())
-        <div class="alton-tool-pagination mui-pagination-wrap mt-4">
+        <div class="rentify-tool-pagination mui-pagination-wrap mt-4">
             {{ $tools->links('pagination::mui') }}
         </div>
     @endif
@@ -268,7 +268,7 @@
 
                         <div class="modal-body">
                             <img src="{{ asset(\App\Models\Tool::PLACEHOLDER_PHOTO) }}" alt="Pratinjau foto alat"
-                                class="alton-photo-preview mb-3" data-photo-preview
+                                class="rentify-photo-preview mb-3" data-photo-preview
                                 data-default-src="{{ asset(\App\Models\Tool::PLACEHOLDER_PHOTO) }}">
 
                             <div class="mb-3">

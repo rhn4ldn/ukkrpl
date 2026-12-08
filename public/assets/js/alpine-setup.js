@@ -32,7 +32,7 @@ document.addEventListener('alpine:init', function () {
 
             if (persist) {
                 try {
-                    localStorage.setItem('alton-theme', theme);
+                    localStorage.setItem('rentify-theme', theme);
                 } catch (e) {
                     // localStorage bisa diblokir (mode privat); tema tetap berlaku untuk sesi ini.
                 }

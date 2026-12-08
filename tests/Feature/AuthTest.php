@@ -36,7 +36,7 @@ class AuthTest extends TestCase
 
     public function test_login_gagal_dengan_email_tidak_terdaftar(): void
     {
-        $this->post('/login', ['email' => 'tidakada@alton.test', 'password' => 'password'])
+        $this->post('/login', ['email' => 'tidakada@rentify.test', 'password' => 'password'])
             ->assertSessionHasErrors('email');
         $this->assertGuest();
     }

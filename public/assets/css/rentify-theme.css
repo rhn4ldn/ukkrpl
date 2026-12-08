@@ -44,25 +44,25 @@
     font-size: 20px;
 }
 
-.alton-tool-card-code .material-icons-outlined,
-.alton-tool-card-stock .material-icons-outlined {
+.rentify-tool-card-code .material-icons-outlined,
+.rentify-tool-card-stock .material-icons-outlined {
     color: #BC0202;
     font-size: 16px;
 }
 
 :root {
     /* Palet merek Rentify: hitam, merah tua, merah dalam, merah terang */
-    --alton-black: #000000;
-    --alton-dark-red: #830000;
-    --alton-deep-red: #BC0202;
-    --alton-bright-red: #FF0000;
-    --alton-maroon: #830000;
-    --alton-red: #BC0202;
-    --alton-navy: #830000;
-    --alton-blue: #830000;
-    --alton-cyan: #BC0202;
-    --alton-white: #FFFFFF;
-    --alton-muted: #C9B4B4;
+    --rentify-black: #000000;
+    --rentify-dark-red: #830000;
+    --rentify-deep-red: #BC0202;
+    --rentify-bright-red: #FF0000;
+    --rentify-maroon: #830000;
+    --rentify-red: #BC0202;
+    --rentify-navy: #830000;
+    --rentify-blue: #830000;
+    --rentify-cyan: #BC0202;
+    --rentify-white: #FFFFFF;
+    --rentify-muted: #C9B4B4;
 
     /* Selaraskan variabel Bootstrap dengan palet */
     --bs-primary: #BC0202;
@@ -98,13 +98,13 @@
 
 /* SIDEBAR */
 :root {
-    --alton-sidebar-bg: #FFFFFF;
-    --alton-sidebar-border: #E9EDF3;
-    --alton-sidebar-text: #3F4A5A;
-    --alton-sidebar-icon: #7B8794;
-    --alton-sidebar-hover: #F2F5F9;
-    --alton-sidebar-active-bg: #FBE9E9;
-    --alton-sidebar-active-text: #BC0202;
+    --rentify-sidebar-bg: #FFFFFF;
+    --rentify-sidebar-border: #E9EDF3;
+    --rentify-sidebar-text: #3F4A5A;
+    --rentify-sidebar-icon: #7B8794;
+    --rentify-sidebar-hover: #F2F5F9;
+    --rentify-sidebar-active-bg: #FBE9E9;
+    --rentify-sidebar-active-text: #BC0202;
 }
 
 #side-menu li a {
@@ -117,11 +117,11 @@
 
 .app-sidebar-menu,
 #sidebar-menu {
-    background-color: var(--alton-sidebar-bg) !important;
+    background-color: var(--rentify-sidebar-bg) !important;
 }
 
 .app-sidebar-menu {
-    border-right: 1px solid var(--alton-sidebar-border);
+    border-right: 1px solid var(--rentify-sidebar-border);
     box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
     overflow: hidden;
     transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
@@ -135,7 +135,7 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: var(--alton-sidebar-border);
+    background: var(--rentify-sidebar-border);
 }
 
 /* logo aplikasi di topbar (semua halaman berlayout) */
@@ -218,12 +218,12 @@
 }
 
 .sidebar-toggle:hover {
-    background-color: var(--alton-sidebar-hover);
-    color: var(--alton-sidebar-active-text);
+    background-color: var(--rentify-sidebar-hover);
+    color: var(--rentify-sidebar-active-text);
 }
 
 .sidebar-toggle:focus-visible {
-    outline: 2px solid var(--alton-sidebar-active-text);
+    outline: 2px solid var(--rentify-sidebar-active-text);
     outline-offset: 2px;
 }
 
@@ -278,7 +278,7 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 }
 
 #sidebar-menu>ul>li>a {
-    color: var(--alton-sidebar-text) !important;
+    color: var(--rentify-sidebar-text) !important;
     background-color: transparent !important;
     border-radius: 12px !important;
     padding: 9px 10px !important;
@@ -290,7 +290,7 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 
 #sidebar-menu>ul>li>a i,
 #sidebar-menu>ul>li>a .menu-arrow {
-    color: var(--alton-sidebar-icon) !important;
+    color: var(--rentify-sidebar-icon) !important;
 }
 
 #sidebar-menu>ul>li>a svg {
@@ -300,7 +300,7 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 
 #sidebar-menu>ul>li>a:hover {
     color: #1F2937 !important;
-    background-color: var(--alton-sidebar-hover) !important;
+    background-color: var(--rentify-sidebar-hover) !important;
 }
 
 #sidebar-menu>ul>li>a:hover i,
@@ -309,26 +309,26 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 }
 
 #sidebar-menu>ul>li.menuitem-active>a {
-    color: var(--alton-sidebar-active-text) !important;
-    background-color: var(--alton-sidebar-active-bg) !important;
+    color: var(--rentify-sidebar-active-text) !important;
+    background-color: var(--rentify-sidebar-active-bg) !important;
     font-weight: 600 !important;
 }
 
 #sidebar-menu>ul>li.menuitem-active>a i,
 #sidebar-menu>ul>li.menuitem-active>a .menu-arrow {
-    color: var(--alton-sidebar-active-text) !important;
+    color: var(--rentify-sidebar-active-text) !important;
 }
 
 
 #sidebar-menu>ul>li:has(.nav-second-level a.active)>a {
-    color: var(--alton-sidebar-active-text) !important;
-    background-color: var(--alton-sidebar-active-bg) !important;
+    color: var(--rentify-sidebar-active-text) !important;
+    background-color: var(--rentify-sidebar-active-bg) !important;
     font-weight: 600 !important;
 }
 
 #sidebar-menu>ul>li:has(.nav-second-level a.active)>a i,
 #sidebar-menu>ul>li:has(.nav-second-level a.active)>a .menu-arrow {
-    color: var(--alton-sidebar-active-text) !important;
+    color: var(--rentify-sidebar-active-text) !important;
 }
 
 
@@ -349,12 +349,12 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 
 #sidebar-menu .nav-second-level li a:hover {
     color: #1F2937 !important;
-    background-color: var(--alton-sidebar-hover) !important;
+    background-color: var(--rentify-sidebar-hover) !important;
 }
 
 #sidebar-menu .nav-second-level li a.active {
-    color: var(--alton-sidebar-active-text) !important;
-    background-color: var(--alton-sidebar-active-bg) !important;
+    color: var(--rentify-sidebar-active-text) !important;
+    background-color: var(--rentify-sidebar-active-bg) !important;
     font-weight: 600 !important;
     border-radius: 10px !important;
 }
@@ -365,40 +365,40 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 
 /* NAVBAR */
 .topbar-custom {
-    background-color: var(--alton-white) !important;
+    background-color: var(--rentify-white) !important;
     border-bottom: 1px solid #E2E8F0 !important;
 }
 
 .topbar-custom .button-toggle-menu {
-    color: var(--alton-cyan) !important;
+    color: var(--rentify-cyan) !important;
 }
 
 .topbar-custom .button-toggle-menu:hover {
-    color: var(--alton-cyan) !important;
+    color: var(--rentify-cyan) !important;
 }
 
 .topbar-custom h5 {
-    color: var(--alton-blue) !important;
+    color: var(--rentify-blue) !important;
 }
 
 .topbar-custom .nav-user {
-    color: var(--alton-blue) !important;
+    color: var(--rentify-blue) !important;
 }
 
 .topbar-custom .nav-user:hover {
-    color: var(--alton-cyan) !important;
+    color: var(--rentify-cyan) !important;
 }
 
 .topbar-custom .nav-user .pro-user-name {
-    color: var(--alton-blue) !important;
+    color: var(--rentify-blue) !important;
 }
 
 .topbar-custom .nav-user:hover .pro-user-name {
-    color: var(--alton-cyan) !important;
+    color: var(--rentify-cyan) !important;
 }
 
 .topbar-custom .nav-user > .material-icons-outlined {
-    color: var(--alton-cyan) !important;
+    color: var(--rentify-cyan) !important;
 }
 
 .topbar-custom .nav-user {
@@ -421,8 +421,8 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 }
 
 .topbar-custom .nav-user .nav-user-avatar-fallback {
-    background-color: var(--alton-cyan) !important;
-    color: var(--alton-white) !important;
+    background-color: var(--rentify-cyan) !important;
+    color: var(--rentify-white) !important;
     font-size: 18px !important;
 }
 
@@ -617,7 +617,7 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 }
 
 /* AKSI MINIMALIS TABEL PEMINJAMAN */
-.alton-actions {
+.rentify-actions {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -625,8 +625,8 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     gap: 6px;
 }
 
-.table td:has(.alton-actions),
-.dataTables_wrapper table.dataTable td:last-child:has(.alton-actions) {
+.table td:has(.rentify-actions),
+.dataTables_wrapper table.dataTable td:last-child:has(.rentify-actions) {
     width: auto !important;
     min-width: 190px !important;
 }
@@ -636,7 +636,7 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     min-width: 190px !important;
 }
 
-.alton-action {
+.rentify-action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -655,65 +655,65 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
-.alton-action i {
+.rentify-action i {
     font-size: 14px;
     line-height: 1;
 }
 
-.alton-action:hover,
-.alton-action:focus-visible {
+.rentify-action:hover,
+.rentify-action:focus-visible {
     background-color: #F7F7F7;
     border-color: #C9B4B4;
     color: #000000;
     box-shadow: none;
 }
 
-.alton-action--primary {
+.rentify-action--primary {
     background-color: #BC0202;
     border-color: #BC0202;
     color: #FFFFFF;
 }
 
-.alton-action--primary:hover,
-.alton-action--primary:focus-visible {
+.rentify-action--primary:hover,
+.rentify-action--primary:focus-visible {
     background-color: #830000;
     border-color: #830000;
     color: #FFFFFF;
 }
 
-.alton-action--dark {
+.rentify-action--dark {
     background-color: #830000;
     border-color: #830000;
     color: #FFFFFF;
 }
 
-.alton-action--dark:hover,
-.alton-action--dark:focus-visible {
+.rentify-action--dark:hover,
+.rentify-action--dark:focus-visible {
     background-color: #000000;
     border-color: #000000;
     color: #FFFFFF;
 }
 
-.alton-action--danger {
+.rentify-action--danger {
     background-color: #FFFFFF;
     border-color: #E7B9B9;
     color: #BC0202;
 }
 
-.alton-action--danger:hover,
-.alton-action--danger:focus-visible {
+.rentify-action--danger:hover,
+.rentify-action--danger:focus-visible {
     background-color: #FBE9E9;
     border-color: #BC0202;
     color: #BC0202;
 }
 
-.alton-action--icon {
+.rentify-action--icon {
     width: 30px;
     padding: 0;
     color: #6B6B6B;
 }
 
-.alton-action--icon.alton-action--danger {
+.rentify-action--icon.rentify-action--danger {
     color: #FF0000;
 }
 
@@ -738,33 +738,33 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     background-color: #F7E9E9 !important;
 }
 
-/*ALTON ASSET STATUS BADGES*/
-.alton-status-available {
+/*RENTIFY ASSET STATUS BADGES*/
+.rentify-status-available {
     background-color: #F7E9E9;
     color: #830000;
 }
 
-.alton-status-in-use {
+.rentify-status-in-use {
     background-color: #FBEAEA;
     color: #BC0202;
 }
 
-.alton-status-borrowed {
+.rentify-status-borrowed {
     background-color: #F6E4E4;
     color: #830000;
 }
 
-.alton-status-maintenance {
+.rentify-status-maintenance {
     background-color: #FBE9E9;
     color: #BC0202;
 }
 
-.alton-status-dispose {
+.rentify-status-dispose {
     background-color: #FFE0E0;
     color: #C40000;
 }
 
-/*ALTON ASSET CONDITION BADGES*/
+/*RENTIFY ASSET CONDITION BADGES*/
 .condition-badge {
     font-weight: 600;
     border-radius: 6px;
@@ -1071,14 +1071,14 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 }
 
 .maintenance-pages .card {
-    background-color: var(--alton-white) !important;
+    background-color: var(--rentify-white) !important;
     border: 1px solid #E2E8F0 !important;
     border-radius: 8px !important;
     box-shadow: 0 4px 16px rgba(131, 0, 0, 0.08) !important;
 }
 
 .maintenance-pages h3 {
-    color: var(--alton-navy) !important;
+    color: var(--rentify-navy) !important;
 }
 
 .maintenance-pages p {
@@ -1086,17 +1086,17 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 }
 
 .maintenance-pages .btn-primary {
-    background-color: var(--alton-cyan) !important;
-    border-color: var(--alton-cyan) !important;
-    color: var(--alton-white) !important;
+    background-color: var(--rentify-cyan) !important;
+    border-color: var(--rentify-cyan) !important;
+    color: var(--rentify-white) !important;
 }
 
 .maintenance-pages .btn-primary:hover,
 .maintenance-pages .btn-primary:focus,
 .maintenance-pages .btn-primary:active {
-    background-color: var(--alton-navy) !important;
-    border-color: var(--alton-navy) !important;
-    color: var(--alton-white) !important;
+    background-color: var(--rentify-navy) !important;
+    border-color: var(--rentify-navy) !important;
+    color: var(--rentify-white) !important;
 }
 
 
@@ -1595,14 +1595,14 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 /* ============================================================
    GRID KARTU ALAT (halaman /alat)
    ============================================================ */
-.alton-tool-toolbar {
+.rentify-tool-toolbar {
     padding: 16px;
     background-color: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 8px;
 }
 
-.alton-tool-card {
+.rentify-tool-card {
     border: 1px solid #E2E8F0 !important;
     border-radius: 10px !important;
     overflow: hidden;
@@ -1611,12 +1611,12 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.alton-tool-card:hover {
+.rentify-tool-card:hover {
     box-shadow: 0 8px 22px rgba(131, 0, 0, 0.12);
     transform: translateY(-2px);
 }
 
-.alton-tool-card-photo {
+.rentify-tool-card-photo {
     position: relative;
     width: 100%;
     min-width: 0;
@@ -1625,7 +1625,7 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     background-color: #F7E9E9;
 }
 
-.alton-tool-card-photo img {
+.rentify-tool-card-photo img {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -1634,11 +1634,11 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     object-position: center;
 }
 
-.alton-tool-card .card-body {
+.rentify-tool-card .card-body {
     padding: 16px;
 }
 
-.alton-tool-card-title {
+.rentify-tool-card-title {
     margin-bottom: 2px;
     color: #830000;
     font-size: 16px;
@@ -1647,36 +1647,36 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     overflow-wrap: anywhere;
 }
 
-.alton-tool-card-code {
+.rentify-tool-card-code {
     margin-bottom: 8px;
     color: #64748B;
     font-size: 13px;
     letter-spacing: 0.2px;
 }
 
-.alton-tool-card-code .mdi, .alton-tool-card-code .material-icons-outlined {
+.rentify-tool-card-code .mdi, .rentify-tool-card-code .material-icons-outlined {
     color: #BC0202;
 }
 
-.alton-tool-card .condition-badge {
+.rentify-tool-card .condition-badge {
     font-size: 11px;
 }
 
-.alton-tool-card-stock {
+.rentify-tool-card-stock {
     color: #475569;
     font-size: 14px;
 }
 
-.alton-tool-card-stock .mdi, .alton-tool-card-stock .material-icons-outlined {
+.rentify-tool-card-stock .mdi, .rentify-tool-card-stock .material-icons-outlined {
     color: #BC0202;
 }
 
-.alton-tool-card-actions {
+.rentify-tool-card-actions {
     display: grid;
     gap: 8px;
 }
 
-.alton-tool-action {
+.rentify-tool-action {
     min-height: 42px;
     display: inline-flex;
     align-items: center;
@@ -1685,7 +1685,7 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     font-weight: 600;
 }
 
-.alton-photo-preview {
+.rentify-photo-preview {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
@@ -1695,55 +1695,55 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     background-color: #F7E9E9;
 }
 
-.alton-tool-pagination .pagination {
+.rentify-tool-pagination .pagination {
     margin-bottom: 0;
     flex-wrap: wrap;
 }
 
-.alton-tool-pagination .page-link {
+.rentify-tool-pagination .page-link {
     color: #BC0202;
 }
 
-.alton-tool-pagination .page-item.active .page-link {
+.rentify-tool-pagination .page-item.active .page-link {
     background-color: #BC0202;
     border-color: #BC0202;
     color: #FFFFFF;
 }
 
-.alton-tool-pagination .page-link:hover,
-.alton-tool-pagination .page-link:focus {
+.rentify-tool-pagination .page-link:hover,
+.rentify-tool-pagination .page-link:focus {
     background-color: #FBEAEA;
     border-color: #BC0202;
     color: #830000;
 }
 
 @media (max-width: 575.98px) {
-    .alton-tool-toolbar {
+    .rentify-tool-toolbar {
         padding: 12px;
     }
 
-    .alton-tool-card .card-body {
+    .rentify-tool-card .card-body {
         padding: 14px;
     }
 
-    .alton-tool-action {
+    .rentify-tool-action {
         min-height: 46px;
         font-size: 15px;
     }
 
-    .alton-tool-pagination .page-link {
+    .rentify-tool-pagination .page-link {
         min-width: 40px;
         text-align: center;
     }
 }
 
 /* Tombol aksi kartu: teks tetap satu baris pada kartu sempit (desktop). */
-.alton-tool-card-actions .btn {
+.rentify-tool-card-actions .btn {
     white-space: nowrap;
 }
 
 @media (min-width: 576px) {
-    .alton-tool-card-actions .btn {
+    .rentify-tool-card-actions .btn {
         padding-left: 0.55rem;
         padding-right: 0.55rem;
         font-size: 13px;
@@ -2230,52 +2230,52 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     color: #FFFFFF !important;
 }
 
-[data-theme="dark"] .alton-action {
+[data-theme="dark"] .rentify-action {
     background-color: #111111;
     border-color: #830000;
     color: #E6E6E6;
 }
 
-[data-theme="dark"] .alton-action:hover,
-[data-theme="dark"] .alton-action:focus-visible {
+[data-theme="dark"] .rentify-action:hover,
+[data-theme="dark"] .rentify-action:focus-visible {
     background-color: #1A0A0A;
     border-color: #BC0202;
     color: #FFFFFF;
 }
 
-[data-theme="dark"] .alton-action--primary {
+[data-theme="dark"] .rentify-action--primary {
     background-color: #BC0202;
     border-color: #BC0202;
     color: #FFFFFF;
 }
 
-[data-theme="dark"] .alton-action--primary:hover,
-[data-theme="dark"] .alton-action--primary:focus-visible {
+[data-theme="dark"] .rentify-action--primary:hover,
+[data-theme="dark"] .rentify-action--primary:focus-visible {
     background-color: #FF0000;
     border-color: #FF0000;
     color: #FFFFFF;
 }
 
-[data-theme="dark"] .alton-action--dark {
+[data-theme="dark"] .rentify-action--dark {
     background-color: #830000;
     border-color: #830000;
     color: #FFFFFF;
 }
 
-[data-theme="dark"] .alton-action--danger {
+[data-theme="dark"] .rentify-action--danger {
     background-color: #111111;
     border-color: #5A1A1A;
     color: #FF6B6B;
 }
 
-[data-theme="dark"] .alton-action--danger:hover,
-[data-theme="dark"] .alton-action--danger:focus-visible {
+[data-theme="dark"] .rentify-action--danger:hover,
+[data-theme="dark"] .rentify-action--danger:focus-visible {
     background-color: #830000;
     border-color: #FF0000;
     color: #FFFFFF;
 }
 
-[data-theme="dark"] .alton-action--icon {
+[data-theme="dark"] .rentify-action--icon {
     color: #B8B8B8;
 }
 
@@ -2400,52 +2400,52 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 }
 
 /* Kartu alat */
-[data-theme="dark"] .alton-tool-toolbar {
+[data-theme="dark"] .rentify-tool-toolbar {
     background-color: #111111;
     border-color: #2A0A0A;
 }
 
-[data-theme="dark"] .alton-tool-card {
+[data-theme="dark"] .rentify-tool-card {
     background-color: #111111;
     border-color: #2A0A0A !important;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-[data-theme="dark"] .alton-tool-card:hover {
+[data-theme="dark"] .rentify-tool-card:hover {
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7);
 }
 
-[data-theme="dark"] .alton-tool-card-photo {
+[data-theme="dark"] .rentify-tool-card-photo {
     background-color: #1A0A0A;
 }
 
-[data-theme="dark"] .alton-tool-card-title {
+[data-theme="dark"] .rentify-tool-card-title {
     color: #F5F5F5;
 }
 
-[data-theme="dark"] .alton-tool-card-code,
-[data-theme="dark"] .alton-tool-card-stock {
+[data-theme="dark"] .rentify-tool-card-code,
+[data-theme="dark"] .rentify-tool-card-stock {
     color: #A8A8A8;
 }
 
-[data-theme="dark"] .alton-photo-preview {
+[data-theme="dark"] .rentify-photo-preview {
     border-color: #830000;
     background-color: #1A0A0A;
 }
 
-[data-theme="dark"] .alton-tool-pagination .page-link {
+[data-theme="dark"] .rentify-tool-pagination .page-link {
     background-color: #111111;
     border-color: #830000;
     color: #C9B4B4;
 }
 
-[data-theme="dark"] .alton-tool-pagination .page-item.active .page-link {
+[data-theme="dark"] .rentify-tool-pagination .page-item.active .page-link {
     background-color: #BC0202;
     border-color: #FF0000;
     color: #FFFFFF;
 }
 
-[data-theme="dark"] .alton-tool-pagination .page-link:hover {
+[data-theme="dark"] .rentify-tool-pagination .page-link:hover {
     background-color: #830000;
     border-color: #BC0202;
     color: #FFFFFF;
@@ -2549,15 +2549,15 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
     color: #BC0202;
 }
 /* Chip status & kondisi pada tema gelap */
-[data-theme="dark"] .alton-status-available,
-[data-theme="dark"] .alton-status-borrowed,
-[data-theme="dark"] .alton-status-in-use,
-[data-theme="dark"] .alton-status-maintenance {
+[data-theme="dark"] .rentify-status-available,
+[data-theme="dark"] .rentify-status-borrowed,
+[data-theme="dark"] .rentify-status-in-use,
+[data-theme="dark"] .rentify-status-maintenance {
     background-color: #830000;
     color: #FFC9C9;
 }
 
-[data-theme="dark"] .alton-status-dispose,
+[data-theme="dark"] .rentify-status-dispose,
 [data-theme="dark"] .condition-rusak-berat {
     background-color: #5A0000;
     color: #FF8A8A;
@@ -2586,7 +2586,7 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 
 .notification-toggle .material-icons-outlined {
     font-size: 20px;
-    color: var(--alton-cyan, #0dcaf0);
+    color: var(--rentify-cyan, #0dcaf0);
 }
 
 .notification-badge {
@@ -2649,12 +2649,12 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 }
 
 .daily-notification-toast {
-    border-left: 4px solid var(--alton-cyan, #0dcaf0);
+    border-left: 4px solid var(--rentify-cyan, #0dcaf0);
 }
 
 .daily-notification-toast .toast-header .material-icons-outlined {
     font-size: 18px;
-    color: var(--alton-cyan, #0dcaf0);
+    color: var(--rentify-cyan, #0dcaf0);
 }
 
 /* ============================================================
@@ -2725,7 +2725,7 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 
 .mui-table-length select:focus,
 .dataTables_wrapper .mui-table-length select:focus {
-    border-color: var(--alton-red) !important;
+    border-color: var(--rentify-red) !important;
     box-shadow: 0 0 0 3px var(--mui-focus-ring) !important;
 }
 
@@ -2781,7 +2781,7 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 .dataTables_wrapper .mui-table-search .dataTables_filter input:focus,
 .mui-search-field .mui-text-field:focus,
 .mui-text-field:focus {
-    border-color: var(--alton-red) !important;
+    border-color: var(--rentify-red) !important;
     box-shadow: 0 0 0 3px var(--mui-focus-ring) !important;
     outline: none;
 }
@@ -2886,12 +2886,12 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 .dataTables_wrapper .dataTables_paginate .page-item:not(.active):not(.disabled) .page-link:hover,
 .dataTables_wrapper .dataTables_paginate .page-item:not(.active):not(.disabled) .page-link:focus {
     background-color: var(--mui-hover) !important;
-    color: var(--alton-red) !important;
+    color: var(--rentify-red) !important;
 }
 
 .dataTables_wrapper .dataTables_paginate .page-item.active .page-link,
 .dataTables_wrapper .dataTables_paginate .paginate_button.current .page-link {
-    background-color: var(--alton-red) !important;
+    background-color: var(--rentify-red) !important;
     color: #FFFFFF !important;
     font-weight: 700;
 }
@@ -2921,14 +2921,14 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 }
 
 [data-theme] .dataTables_wrapper .dataTables_paginate .page-item.active .page-link {
-    background-color: var(--alton-red) !important;
+    background-color: var(--rentify-red) !important;
     color: #FFFFFF !important;
 }
 
 [data-theme] .dataTables_wrapper .dataTables_paginate .page-item:not(.active):not(.disabled) .page-link:hover,
 [data-theme] .dataTables_wrapper .dataTables_paginate .page-item:not(.active):not(.disabled) .page-link:focus {
     background-color: var(--mui-hover) !important;
-    color: var(--alton-red) !important;
+    color: var(--rentify-red) !important;
 }
 
 /* ---------- Pagination MUI (Laravel paginator) ---------- */
@@ -2978,12 +2978,12 @@ body[data-sidebar=hidden] .topbar-custom .container-fluid {
 a.mui-page-link:hover,
 a.mui-page-link:focus {
     background-color: var(--mui-hover);
-    color: var(--alton-red);
+    color: var(--rentify-red);
     text-decoration: none;
 }
 
 .mui-page-item.active .mui-page-link {
-    background-color: var(--alton-red);
+    background-color: var(--rentify-red);
     color: #FFFFFF;
     font-weight: 700;
 }

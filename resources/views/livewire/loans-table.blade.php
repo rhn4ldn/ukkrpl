@@ -71,21 +71,21 @@
                                         @endif
                                     </td>
                                     <td class="text-center">
-                                        <div class="alton-actions">
+                                        <div class="rentify-actions">
                                             {{-- Admin & petugas: memproses pengajuan tanpa reload --}}
                                             @if ($canProcess && $loan->status === 'pending')
-                                                <button type="button" class="alton-action alton-action--primary"
+                                                <button type="button" class="rentify-action rentify-action--primary"
                                                     wire:click="approve({{ $loan->id }})"
                                                     wire:loading.attr="disabled"
                                                     wire:target="approve({{ $loan->id }})">Setujui</button>
-                                                <button type="button" class="alton-action alton-action--danger"
+                                                <button type="button" class="rentify-action rentify-action--danger"
                                                     wire:click="startReject({{ $loan->id }})"
                                                     wire:loading.attr="disabled"
                                                     wire:target="startReject({{ $loan->id }})">Tolak</button>
                                             @endif
 
                                             @if ($canProcess && $loan->status === 'approved')
-                                                <button type="button" class="alton-action alton-action--dark"
+                                                <button type="button" class="rentify-action rentify-action--dark"
                                                     wire:click="handover({{ $loan->id }})"
                                                     wire:loading.attr="disabled"
                                                     wire:target="handover({{ $loan->id }})">Serahkan Alat</button>
@@ -93,7 +93,7 @@
 
                                             {{-- Peminjam: mengajukan pengembalian --}}
                                             @if ($isPeminjam && $loan->status === 'borrowed' && ! $return)
-                                                <button type="button" class="alton-action alton-action--primary" data-bs-toggle="modal"
+                                                <button type="button" class="rentify-action rentify-action--primary" data-bs-toggle="modal"
                                                     data-bs-target="#returnRequestModal" data-reset
                                                     data-fill="{{ json_encode(['loan_id' => $loan->id, 'name' => $loan->tool->name]) }}">
                                                     Kembalikan
@@ -102,11 +102,11 @@
 
                                             {{-- Admin: ubah & hapus --}}
                                             @if ($isAdmin)
-                                                <a href="{{ route('loans.edit', $loan) }}" class="alton-action alton-action--icon"
+                                                <a href="{{ route('loans.edit', $loan) }}" class="rentify-action rentify-action--icon"
                                                     aria-label="Ubah peminjaman" title="Ubah">
                                                     <span class="material-icons-outlined" aria-hidden="true">edit</span>
                                                 </a>
-                                                <button type="button" class="alton-action alton-action--icon alton-action--danger"
+                                                <button type="button" class="rentify-action rentify-action--icon rentify-action--danger"
                                                     data-bs-toggle="modal" data-bs-target="#deleteModal"
                                                     data-action="{{ route('loans.destroy', $loan) }}"
                                                     aria-label="Hapus peminjaman" title="Hapus"

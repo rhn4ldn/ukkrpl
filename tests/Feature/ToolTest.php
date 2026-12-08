@@ -97,13 +97,13 @@ class ToolTest extends TestCase
         $this->assertDatabaseMissing('categories', ['id' => $category->id]);
 
         $this->actingAs($admin)->post('/pengguna', [
-            'name' => 'Siti', 'email' => 'siti@alton.test', 'role' => 'petugas', 'password' => 'rahasia1',
+            'name' => 'Siti', 'email' => 'siti@rentify.test', 'role' => 'petugas', 'password' => 'rahasia1',
         ])->assertSessionHasNoErrors();
-        $siti = \App\Models\User::where('email', 'siti@alton.test')->firstOrFail();
+        $siti = \App\Models\User::where('email', 'siti@rentify.test')->firstOrFail();
         $this->assertNotSame('rahasia1', $siti->password); // password di-hash
         $this->assertTrue(\Illuminate\Support\Facades\Hash::check('rahasia1', $siti->password));
 
-        $this->actingAs($admin)->put("/pengguna/{$siti->id}", ['name' => 'Siti N', 'email' => 'siti@alton.test', 'role' => 'peminjam']);
+        $this->actingAs($admin)->put("/pengguna/{$siti->id}", ['name' => 'Siti N', 'email' => 'siti@rentify.test', 'role' => 'peminjam']);
         $this->assertDatabaseHas('users', ['id' => $siti->id, 'name' => 'Siti N', 'role' => 'peminjam']);
 
         $this->actingAs($admin)->delete("/pengguna/{$admin->id}")->assertSessionHas('error');
@@ -329,7 +329,7 @@ class ToolTest extends TestCase
 
             $response->assertOk()
                 ->assertSee('row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4', false)
-                ->assertSee('alton-tool-card')
+                ->assertSee('rentify-tool-card')
                 ->assertSee('tool-placeholder.svg')
                 ->assertSee($tool->name);
 

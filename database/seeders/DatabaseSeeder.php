@@ -12,9 +12,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Akun demo (password: "password", di-hash otomatis oleh model User).
-        User::create(['name' => 'Admin Alton', 'email' => 'admin@alton.test', 'password' => 'password', 'role' => 'admin', 'phone' => '081234567801']);
-        User::create(['name' => 'Petugas Alton', 'email' => 'petugas@alton.test', 'password' => 'password', 'role' => 'petugas', 'phone' => '081234567802']);
-        User::create(['name' => 'Budi Peminjam', 'email' => 'peminjam@alton.test', 'password' => 'password', 'role' => 'peminjam', 'phone' => '081234567803']);
+        User::create(['name' => 'Admin Rentify', 'email' => 'admin@rentify.test', 'password' => 'password', 'role' => 'admin', 'phone' => '081234567801']);
+        User::create(['name' => 'Petugas Rentify', 'email' => 'petugas@rentify.test', 'password' => 'password', 'role' => 'petugas', 'phone' => '081234567802']);
+        User::create(['name' => 'Budi Peminjam', 'email' => 'peminjam@rentify.test', 'password' => 'password', 'role' => 'peminjam', 'phone' => '081234567803']);
 
         $kategori = [];
         foreach (['Elektronik', 'Perkakas', 'Alat Ukur', 'Multimedia'] as $nama) {

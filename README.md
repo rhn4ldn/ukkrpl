@@ -41,7 +41,7 @@ Proyek ini dibuat sebagai **bahan belajar**: seluruh kode ditulis dengan pola ya
 | Bahasa | PHP 8.3+ |
 | Framework | Laravel 13.8 |
 | Database | MySQL (produksi/lokal), SQLite in-memory (saat tes otomatis) |
-| Tampilan | Blade + Bootstrap 5 + tema Alton (aset statis) |
+| Tampilan | Blade + Bootstrap 5 + tema Rentify (aset statis) |
 | Autentikasi | Login manual (`AuthController`) + middleware role |
 | Build frontend | **Tidak ada** — CSS/JS sudah tersedia di `public/assets` |
 | Pengujian | PHPUnit 12, 45 method tes fitur |
@@ -76,7 +76,7 @@ Inti masalah yang diselesaikan:
 | Teknologi | Fungsi |
 |---|---|
 | **Bootstrap 5** | Grid, tombol, form, modal, badge. |
-| **Tema Alton** | Template admin statis di `public/assets/css` dan `public/assets/js`. |
+| **Tema Rentify** | Template admin statis di `public/assets/css` dan `public/assets/js`. |
 | **jQuery + DataTables** | Tabel dengan pencarian, urutan, dan pagination otomatis (halaman non-Livewire). |
 | **Alpine.js** | Interaksi ringan: modal `data-fill`, validasi form, switch tema, alert otomatis. Alpine dibundel oleh Livewire. |
 | **Livewire 4** | Tabel data peminjaman reaktif: setujui / tolak / serahkan alat tanpa reload halaman. |
@@ -227,7 +227,7 @@ Dashboard menyesuaikan isi berdasarkan peran:
 ### 4.11 Tampilan
 
 - Tema gelap/cerah dengan tombol switch.
-- Pilihan tema disimpan di `localStorage` (`alton-theme`).
+- Pilihan tema disimpan di `localStorage` (`rentify-theme`; nilai `alton-theme` lama dimigrasikan otomatis).
 - Sidebar berbeda per peran.
 - Modal hapus bersama (`partials/delete-modal.blade.php`).
 - Komponen Blade: `alert`, `stat-card`, `status-badge`.
@@ -284,7 +284,7 @@ Script ini menjalankan install, menyalin `.env`, generate key, migrate + seed, d
 ### Konfigurasi penting `.env`
 
 ```env
-APP_NAME="Peminjaman Alat"
+APP_NAME="Rentify"
 APP_LOCALE=id
 DB_CONNECTION=mysql
 DB_DATABASE=peminjaman_alat
@@ -310,9 +310,9 @@ Dibuat oleh `DatabaseSeeder`, password semuanya **`password`**:
 
 | Role | Email |
 |---|---|
-| Admin | `admin@alton.test` |
-| Petugas | `petugas@alton.test` |
-| Peminjam | `peminjam@alton.test` |
+| Admin | `admin@rentify.test` |
+| Petugas | `petugas@rentify.test` |
+| Peminjam | `peminjam@rentify.test` |
 
 Data contoh lain yang ikut dibuat:
 
@@ -532,7 +532,7 @@ peminjaman-alat/
 ├── graphify-out/               # graph pengetahuan proyek (hasil Graphify)
 ├── lang/id/                    # terjemahan validasi & auth
 ├── public/
-│   └── assets/                 # tema Alton: css, js, fonts, images, libs
+│   └── assets/                 # tema Rentify: css, js, fonts, images, libs
 ├── resources/views/            # semua halaman Blade
 ├── routes/web.php              # daftar URL
 ├── storage/app/public/         # foto alat & profil (setelah storage:link)

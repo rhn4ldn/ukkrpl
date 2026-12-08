@@ -14,11 +14,18 @@
     @include('partials.branding-head')
     <link href="{{ asset('assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style">
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css">
-    <link href="{{ asset('assets/css/alton-theme.css') }}" rel="stylesheet" type="text/css">
+    <link href="{{ asset('assets/css/rentify-theme.css') }}" rel="stylesheet" type="text/css">
 
     <script>
         (function () {
-            var theme = localStorage.getItem('alton-theme') || 'dark';
+            var theme = localStorage.getItem('rentify-theme');
+            if (!theme) {
+                try {
+                    theme = localStorage.getItem('alton-theme');
+                    if (theme) localStorage.setItem('rentify-theme', theme);
+                } catch (e) {}
+            }
+            theme = theme || 'dark';
             document.documentElement.setAttribute('data-theme', theme);
             document.documentElement.setAttribute('data-bs-theme', theme);
         })();
